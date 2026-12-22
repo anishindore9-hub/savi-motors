@@ -12,22 +12,38 @@
   "theme_color": "#111827",
   "icons": [
     {
-      "src": "/savi-motors/icons/icon-192.png",
+      "src": "icons/icon-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/savi-motors/icons/icon-512.png",
+      "src": "icons/icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/savi-motors/icons/icon-512.png",
+      "src": "icons/icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "screenshots/app-mobile.png",
+      "sizes": "480x960",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "Savi Motors mobile app"
+    },
+    {
+      "src": "screenshots/app-desktop.png",
+      "sizes": "1365x900",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "Savi Motors app overview"
     }
   ]
 }

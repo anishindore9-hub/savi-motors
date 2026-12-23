@@ -38,6 +38,21 @@ function renderPublic(){
   const available=publicVehiclesData.length?publicVehiclesData.slice().reverse():[...db.vehicles.filter(v=>(v.status||'उपलब्ध')!=='विकली'&&v.publicListed!==false),...db.customerVehicles.filter(v=>(v.status||'उपलब्ध')!=='विकली')].slice().reverse();
   box.innerHTML=available.map(v=>`<div class="public-card"><h3>${esc(v.name)}</h3><div class="muted">${esc(v.year||'')} · ${esc(v.fuel||'')} · ${esc(v.reg||'')}</div><p class="muted">मालक: ${esc(v.owner||'माहिती नाही')}</p><p>किंमत: <b>${money(v.ask)}</b></p><p class="muted">🛡️ इन्शुरन्स: ${esc(v.insurance||'माहिती नाही')}</p><p class="muted">📋 पासिंग: ${esc(v.passing||'माहिती नाही')}</p>${v.papers?`<p class="muted">${esc(v.papers)}</p>`:''}<div class="public-actions"><button class="light" onclick="publicVehicle('${v.id}')">फोटो / व्हिडिओ व तपशील</button><button class="gold" onclick="shareVehicle('${v.id}')">शेअर</button><a class="contact-link call-link" href="tel:9021189015">📞 Call 1 – 9021189015</a><a class="contact-link call-link" href="tel:7757892538">📞 Call 2 – 7757892538</a><a class="contact-link" href="https://wa.me/919021189015?text=${encodeURIComponent('SAVI MOTORS मध्ये '+v.name+' बद्दल चौकशी करायची आहे.')}" target="_blank" rel="noopener">WhatsApp 1 – 9021189015</a><a class="contact-link" href="https://wa.me/917757892538?text=${encodeURIComponent('SAVI MOTORS मध्ये '+v.name+' बद्दल चौकशी करायची आहे.')}" target="_blank" rel="noopener">WhatsApp 2 – 7757892538</a></div></div>`).join('')||'<div class="panel empty">सध्या उपलब्ध गाड्यांची नोंद नाही. नवीन गाड्यांसाठी नंतर पुन्हा भेट द्या.</div>';
 }
+function publicVehicle(id){
+  const v=publicVehiclesData.find(x=>String(x.id)===String(id))
+    || db.customerVehicles.find(x=>String(x.id)===String(id))
+    || db.vehicles.find(x=>String(x.id)===String(id));
+  if(!v){alert('गाडीची माहिती सध्या उपलब्ध नाही.');return;}
+  const media=Array.isArray(v.media)?v.media:[];
+  const gallery=media.map(m=>{
+    const url=String(m.url||'');
+    if(!/^https:\/\//i.test(url)) return '';
+    return (String(m.type||'').startsWith('video/')
+      ? `<video controls playsinline style="width:100%;border-radius:10px;margin:6px 0" src="${esc(url)}"></video>`
+      : `<img loading="lazy" alt="${esc(v.name||'गाडीचा फोटो')}" style="width:100%;border-radius:10px;margin:6px 0;object-fit:contain" src="${esc(url)}" onerror="this.style.display='none'">`);
+  }).join('');
+  openModal(`<h3>${esc(v.name||'गाडी')}</h3><p>${esc(v.year||'')} · ${esc(v.fuel||'')} · ${esc(v.reg||'')}</p><p>मालक: ${esc(v.owner||'माहिती नाही')}</p><p>किंमत: <b>${money(v.ask)}</b></p>${v.papers?`<p>${esc(v.papers)}</p>`:''}<h4>फोटो आणि व्हिडिओ (${media.length})</h4>${gallery||'<p class="muted">या गाडीचे फोटो/व्हिडिओ उपलब्ध नाहीत.</p>'}<button class="light wide" onclick="closeModal()">बंद करा</button>`);
+}
 function openStaffLogin(){document.getElementById('publicView').classList.add('hidden');document.getElementById('loginView').classList.remove('hidden');refreshLogin();}
 function staffLogin(){openStaffLogin();}
 function refreshLogin(){document.getElementById('loginTitle').textContent='SAVI MOTORS Login';document.getElementById('loginDesc').textContent='Admin किंवा Staff Email ID आणि Password ने लॉगिन करा.';document.getElementById('loginSubmit').textContent='लॉगिन';}

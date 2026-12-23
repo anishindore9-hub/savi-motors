@@ -153,5 +153,34 @@ function remindersPage(){let list=[...db.vehicles,...db.customerVehicles].flatMa
 async function staffPage(){await loadStaffList();return `<div class="section">Firebase Staff खाते तयार करा</div><div class="notice">Firebase Authentication मध्ये तयार होईल. Firebase Database Rules देखील सेट केल्याशिवाय हा access सुरक्षित मानू नका. Staff ला गाड्या Add/Edit, ग्राहक आणि WhatsApp सुविधा मिळतील. आर्थिक रिपोर्ट, हिशोब आणि Admin सुविधा बंद राहतील.</div><div class="panel"><form onsubmit="addStaff(event)"><label>कर्मचाऱ्याचे नाव</label><input name="name" required><label>Staff Email ID</label><input name="email" type="email" required autocomplete="off"><label>तात्पुरता Password (किमान 6 अक्षरे)</label><input name="pass" type="password" minlength="6" required autocomplete="new-password"><button class="gold wide">Firebase Staff खाते तयार करा</button></form></div><div class="section">Staff खाती</div>${(window.staffAccounts||[]).map(x=>`<div class="item"><b>${esc(x.name||'Staff')}</b><div class="muted">${esc(x.email)} · ${x.active===false?'प्रवेश बंद':'सक्रिय'}</div>${x.active===false?'':`<button class="danger" onclick="removeStaff('${x.uid}')">प्रवेश बंद करा</button>`}</div>`).join('')||'<div class="empty">Staff खाते नाही.</div>'}` }
 function dailyBackup(manual=false){let day=new Date().toISOString().slice(0,10),last=localStorage.getItem('savi_backup_day');if(manual||last!==day){let data=JSON.stringify({...db,session:null});let blob=new Blob([data],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='savi-motors-backup-'+day+'.json';if(manual)a.click();URL.revokeObjectURL(a.href);localStorage.setItem('savi_backup_day',day);if(auth.currentUser&&isAdmin())rtdb.ref('dailyBackups/'+day).set({...db,session:null,ownerPass:null,staff:[]}).catch(()=>{});if(manual)alert('Backup डाउनलोड केले. रोजच्या वापरात पहिल्या लॉगिननंतर एकदा बॅकअप तयार होतो.');}}
 
+
+// Share helpers: support Android share sheet, WhatsApp fallback and copy-link fallback.
+async function shareTextSafe(text, title='SAVI MOTORS') {
+  const payload={title, text, url:window.location.href};
+  try {
+    if (navigator.share) { await navigator.share(payload); return; }
+  } catch (err) {
+    if (err && err.name === 'AbortError') return;
+  }
+  try {
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(text+' '+window.location.href);
+      alert('लिंक कॉपी झाला. आता WhatsApp मध्ये Paste करा.');
+      return;
+    }
+  } catch (_) {}
+  const wa='https://wa.me/?text='+encodeURIComponent(text+' '+window.location.href);
+  window.open(wa,'_blank','noopener');
+}
+function shareAppLink(){
+  shareTextSafe('🚘 SAVI MOTORS | वाहन बाजार, मंचर येथे उपलब्ध गाड्या पाहण्यासाठी लिंक:');
+}
+function shareVehicle(id){
+  const v=(window.publicVehiclesData||[]).find(x=>String(x.id)===String(id));
+  if(!v){ alert('गाडीची माहिती सापडली नाही.'); return; }
+  const details='🚘 SAVI MOTORS | '+(v.name||'गाडी')+'\nकिंमत: '+(v.ask?money(v.ask):'चौकशी करा')+'\nवर्ष: '+(v.year||'माहिती नाही')+'\nइंधन: '+(v.fuel||'माहिती नाही')+'\nमालक: '+(v.owner||'माहिती नाही')+'\nगाडीची माहिती पाहा:';
+  shareTextSafe(details,'SAVI MOTORS - '+(v.name||'गाडी'));
+}
+
 function openModal(html){modalBody.innerHTML=html;modal.classList.remove('hidden')}function closeModal(){modal.classList.add('hidden')}refreshLogin();rtdb.ref('publicVehicles').on('value',snap=>{publicVehiclesData=Object.values(snap.val()||{});renderPublic();});showPublic();
 </script><script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));}</script></body></html>

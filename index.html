@@ -43,24 +43,31 @@ const firebaseConfig={apiKey:"AIzaSyDVnBBpLHFNkXlI0gnyAotBOjDDXlQEuQA",authDomai
 firebase.initializeApp(firebaseConfig);const auth=firebase.auth(),rtdb=firebase.database();
 const CLOUDINARY_CLOUD_NAME='sh6m6rlb';const CLOUDINARY_UPLOAD_PRESET='savi_motors_upload';
 const KEY='savi_motors_v1';const OWNER_UIDS=['Yr1zFVxBzGcxhk7RTXNaKDRphul2','op3aG9sQv9Y2tv6DBj0sAMJ3XQ42'];const FINANCE_KEYS=['expenses','sales','cash','purchaseEntries','advanceEntries','pendingPayments'];const isOwnerUser=u=>!!u&&OWNER_UIDS.includes(u.uid);let db=JSON.parse(localStorage.getItem(KEY)||'null')||{ownerPass:null,staff:[],vehicles:[],customerVehicles:[],expenses:[],customers:[],sales:[],cash:[],bookings:[],session:null};db.customerVehicles=db.customerVehicles||[];db.expenses=db.expenses||[];db.customers=db.customers||[];db.sales=db.sales||[];db.vehicles=db.vehicles||[];db.bookings=db.bookings||[];db.staff=db.staff||[];db.purchaseEntries=db.purchaseEntries||[];db.advanceEntries=db.advanceEntries||[];db.pendingPayments=db.pendingPayments||[];db.customerFollowups=db.customerFollowups||[];db.vehicleDocuments=db.vehicleDocuments||[];db.staffData=db.staffData||{};let page='home';let publicVehiclesData=[];
-function sharedAdminData(){const shared={...db,session:null,ownerPass:null,staff:[]};FINANCE_KEYS.forEach(k=>delete shared[k]);return shared;}
+function sharedAdminData(){const shared={...db,session:null,ownerPass:null,staff:[]};delete shared.vehicles;FINANCE_KEYS.forEach(k=>delete shared[k]);return shared;}
+function ownerStockData(){return {vehicles:db.vehicles||[]};}
 function ownerFinanceData(){const out={};FINANCE_KEYS.forEach(k=>out[k]=db[k]||[]);return out;}
+async function buildPublicStock(){
+ const ref=rtdb.ref('publicVehicles'),snap=await ref.once('value'),all=snap.val()||{};
+ Object.keys(all).forEach(id=>{if(all[id]&&all[id].stockType==='owner'&&all[id].ownerUid===currentOwnerUid())delete all[id];});
+ [...(db.vehicles||[])].forEach(v=>{if((v.status||'उपलब्ध')!=='विकली'&&v.publicListed!==false)all[v.id]={id:v.id,name:v.name,year:v.year,reg:v.reg,fuel:v.fuel,owner:v.owner||'1st Owner',ask:v.ask,papers:v.papers,insurance:v.insurance||'',passing:v.passing||'',status:v.status,media:v.media||[],stockType:'owner',ownerUid:currentOwnerUid()};});
+ [...(db.customerVehicles||[])].forEach(v=>{if((v.status||'उपलब्ध')!=='विकली'&&v.publicListed!==false)all[v.id]={id:v.id,name:v.name,year:v.year,reg:v.reg,fuel:v.fuel,owner:v.owner||'ग्राहक',ask:v.ask,papers:v.papers,insurance:v.insurance||'',passing:v.passing||'',status:v.status,media:v.media||[],stockType:'customer'};});
+ await ref.set(all);
+}
 const save=()=>{
  localStorage.setItem(KEY,JSON.stringify(db));
- const pub={};
- [...(db.vehicles||[]),...(db.customerVehicles||[])].filter(v=>(v.status||'उपलब्ध')!=='विकली'&&v.publicListed!==false).forEach(v=>pub[v.id]={id:v.id,name:v.name,year:v.year,reg:v.reg,fuel:v.fuel,owner:v.owner||'1st Owner',ask:v.ask,papers:v.papers,insurance:v.insurance||'',passing:v.passing||'',status:v.status,media:v.media||[]});
  if(auth.currentUser){
    if(isAdmin()){
-     rtdb.ref('appData').set(sharedAdminData()).catch(e=>alert('सामायिक डेटा सेव्ह अयशस्वी: '+e.message));
+     rtdb.ref('appData').update(sharedAdminData()).catch(e=>alert('सामायिक डेटा सेव्ह अयशस्वी: '+e.message));
+     rtdb.ref('ownerData/'+auth.currentUser.uid).set(ownerStockData()).catch(e=>alert('तुमचा स्टॉक सेव्ह अयशस्वी: '+e.message));
      rtdb.ref('ownerFinance/'+auth.currentUser.uid).set(ownerFinanceData()).catch(e=>alert('तुमचा हिशोब सेव्ह अयशस्वी: '+e.message));
-     rtdb.ref('publicVehicles').set(pub).catch(e=>alert('Public गाड्या सेव्ह झाल्या नाहीत: '+e.message));
+     buildPublicStock().catch(e=>alert('Public गाड्या सेव्ह झाल्या नाहीत: '+e.message));
    }else if(db.session?.role==='staff'){
      const staffData={customerVehicles:db.customerVehicles||[],customers:db.customers||[],staffData:db.staffData||{}};
      rtdb.ref('staffWorkspace').update(staffData).catch(e=>alert('Staff डेटा सेव्ह अयशस्वी: '+e.message));
-     rtdb.ref('publicVehicles').set(pub).catch(e=>alert('Public गाड्या सेव्ह झाल्या नाहीत: '+e.message));
    }
  }
 };const money=n=>'₹'+(Number(n)||0).toLocaleString('en-IN');const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const isAdmin=()=>db.session?.role==='admin';const currentOwnerUid=()=>db.session?.uid||auth.currentUser?.uid||'';
+
 function firstPhoto(v){const m=(v.media||[]).find(x=>x&&x.type&&x.type.startsWith('image/'))||(v.media||[]).find(x=>x&&x.url&&/\.(jpg|jpeg|png|webp)(\?|$)/i.test(x.url));return m?.url||'';}
 function photoMarkup(v,admin=false){const url=firstPhoto(v);return url?`<img class="${admin?'vehicle-admin-photo':'vehicle-photo'}" src="${esc(url)}" alt="${esc(v.name)}" loading="lazy">`:`<div class="${admin?'vehicle-admin-photo vehicle-photo-missing':'vehicle-photo-missing'}">फोटो उपलब्ध नाही</div>`;}
 function renderPublic(){
@@ -113,23 +120,32 @@ auth.onAuthStateChanged(async user=>{
    if(isOwnerUser(user)){
      const snap=await rtdb.ref('appData').once('value');
      const shared=snap.exists()?(snap.val()||{}):{ownerPass:null,staff:[],vehicles:[],customerVehicles:[],customers:[],bookings:[],staffData:{}};
+     const ownerName=user.uid===OWNER_UIDS[0]?'पहिला मालक':'दुसरा मालक';
+     const ownerSnap=await rtdb.ref('ownerData/'+user.uid).once('value');
+     let ownerStock=ownerSnap.val();
+     if(!ownerStock){
+       const oldVehicles=Array.isArray(shared.vehicles)?shared.vehicles:[];
+       const migrated=oldVehicles.filter(v=>v&&(v.ownerUid===user.uid||v.by===ownerName));
+       ownerStock={vehicles:migrated};
+       await rtdb.ref('ownerData/'+user.uid).set(ownerStock);
+     }
      const financeSnap=await rtdb.ref('ownerFinance/'+user.uid).once('value');
      let finance=financeSnap.val();
      if(!finance){
        finance={};FINANCE_KEYS.forEach(k=>finance[k]=user.uid===OWNER_UIDS[0]?(shared[k]||[]):[]);
        await rtdb.ref('ownerFinance/'+user.uid).set(finance);
      }
-     db={...db,...shared,...finance,session:{role:'admin',name:user.uid===OWNER_UIDS[0]?'पहिला मालक':'दुसरा मालक',email:user.email,uid:user.uid}};
+     db={...db,...shared,...finance,vehicles:ownerStock.vehicles||[],session:{role:'admin',name:ownerName,email:user.email,uid:user.uid}};
      FINANCE_KEYS.forEach(k=>db[k]=db[k]||[]);
      db.customerVehicles=db.customerVehicles||[];db.bookings=db.bookings||[];db.vehicles=db.vehicles||[];db.customers=db.customers||[];db.staff=db.staff||[];db.purchaseEntries=db.purchaseEntries||[];db.advanceEntries=db.advanceEntries||[];db.pendingPayments=db.pendingPayments||[];db.customerFollowups=db.customerFollowups||[];db.vehicleDocuments=db.vehicleDocuments||[];db.staffData=db.staffData||{};
      const staffWs=await rtdb.ref('staffWorkspace').once('value');db.staffData=(staffWs.val()||{}).staffData||db.staffData;
-     const publicSnap=await rtdb.ref('publicVehicles').once('value');const sharedStock=publicSnap.val()||{};if(Object.keys(sharedStock).length){const privateStock=new Map((db.customerVehicles||[]).map(v=>[String(v.id),v]));db.customerVehicles=Object.values(sharedStock).map(v=>({...((privateStock.get(String(v.id)))||{}),...v}));}
+     const publicSnap=await rtdb.ref('publicVehicles').once('value');const sharedStock=publicSnap.val()||{};const customerPublic=Object.values(sharedStock).filter(v=>v&&v.stockType==='customer');if(customerPublic.length){const privateStock=new Map((db.customerVehicles||[]).map(v=>[String(v.id),v]));db.customerVehicles=customerPublic.map(v=>({...((privateStock.get(String(v.id)))||{}),...v}));}
      saveLocalOnly();showApp();dailyBackup(false);
    }else{
      const profileSnap=await rtdb.ref('staffUsers/'+user.uid).once('value'),profile=profileSnap.val();
      if(!profile||profile.active===false){await auth.signOut();alert('या Staff खात्याला प्रवेश नाही. Admin शी संपर्क करा.');return;}
      const ws=await rtdb.ref('staffWorkspace').once('value'),workspace=ws.val()||{};const publicSnap=await rtdb.ref('publicVehicles').once('value'),sharedStock=publicSnap.val()||{};
-     db={...db,vehicles:[],customerVehicles:Object.values(sharedStock),customers:workspace.customers||[],staffData:workspace.staffData||db.staffData||{},sales:[],expenses:[],bookings:[],session:{role:'staff',name:profile.name||user.email,email:user.email,uid:user.uid}};
+     db={...db,vehicles:[],customerVehicles:Object.values(sharedStock).filter(v=>v&&v.stockType==='customer'),customers:workspace.customers||[],staffData:workspace.staffData||db.staffData||{},sales:[],expenses:[],bookings:[],session:{role:'staff',name:profile.name||user.email,email:user.email,uid:user.uid}};
      saveLocalOnly();showApp();
    }
  }catch(err){alert('डेटा लोड झाला नाही: '+err.message);await auth.signOut();}
@@ -164,11 +180,10 @@ async function addVehicle(e){
   for(const file of files) media.push(await uploadCloudinary(file));
   const v={id,name:f.get('name'),year:f.get('year'),reg:f.get('reg'),fuel:f.get('fuel'),owner:f.get('owner'),purchasePrice:+f.get('purchasePrice')||0,purchaseDate:f.get('purchaseDate')||new Date().toISOString().slice(0,10),seller:f.get('seller')||'',ask:+f.get('ask')||0,insurance:f.get('insurance'),passing:f.get('passing'),status:'उपलब्ध',by:db.session.name,media};
   db.vehicles.push(v); saveLocalOnly();
-  const privateData=sharedAdminData(),pub={};
-  db.vehicles.filter(x=>(x.status||'उपलब्ध')!=='विकली').forEach(x=>pub[x.id]={id:x.id,name:x.name,year:x.year,reg:x.reg,fuel:x.fuel,ask:x.ask,papers:x.papers,status:x.status,media:x.media||[]});
-  await rtdb.ref('appData').set(privateData);
+  await rtdb.ref('appData').update(sharedAdminData());
+  await rtdb.ref('ownerData/'+auth.currentUser.uid).set(ownerStockData());
   await rtdb.ref('ownerFinance/'+auth.currentUser.uid).set(ownerFinanceData());
-  await rtdb.ref('publicVehicles').set(pub);
+  await buildPublicStock();
   alert('गाडीची माहिती आणि फोटो ऑनलाइन सेव्ह झाले.'); go('vehicles');
  }catch(err){alert('सेव्ह/अपलोड अयशस्वी: '+err.message+' कृपया इंटरनेट आणि Cloudinary Unsigned preset तपासा.');}
  finally{if(button){button.disabled=false;button.textContent='गाडी सेव्ह करा';}}

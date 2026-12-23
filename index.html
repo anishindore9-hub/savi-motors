@@ -40,6 +40,36 @@ function renderPublic(){
   const available=publicVehiclesData.length?publicVehiclesData.slice().reverse():[...db.vehicles.filter(v=>(v.status||'उपलब्ध')!=='विकली'&&v.publicListed!==false),...db.customerVehicles.filter(v=>(v.status||'उपलब्ध')!=='विकली')].slice().reverse();
   box.innerHTML=available.map(v=>`<div class="public-card">${photoMarkup(v)}<h3>${esc(v.name)}</h3><div class="muted">${esc(v.year||'')} · ${esc(v.fuel||'')} · ${esc(v.reg||'')}</div><p class="muted">मालक: ${esc(v.owner||'माहिती नाही')}</p><p>किंमत: <b>${money(v.ask)}</b></p><p class="muted">🛡️ इन्शुरन्स: ${esc(v.insurance||'माहिती नाही')}</p><p class="muted">📋 पासिंग: ${esc(v.passing||'माहिती नाही')}</p>${v.papers?`<p class="muted">${esc(v.papers)}</p>`:''}<div class="public-actions"><button class="light" onclick="publicVehicle('${v.id}')">फोटो / व्हिडिओ व तपशील</button><button class="gold" onclick="shareVehicle('${v.id}')">शेअर</button><a class="contact-link call-link" href="tel:9021189015">📞 Call 1 – 9021189015</a><a class="contact-link call-link" href="tel:7757892538">📞 Call 2 – 7757892538</a><a class="contact-link" href="https://wa.me/919021189015?text=${encodeURIComponent('SAVI MOTORS मध्ये '+v.name+' बद्दल चौकशी करायची आहे.')}" target="_blank" rel="noopener">WhatsApp 1 – 9021189015</a><a class="contact-link" href="https://wa.me/917757892538?text=${encodeURIComponent('SAVI MOTORS मध्ये '+v.name+' बद्दल चौकशी करायची आहे.')}" target="_blank" rel="noopener">WhatsApp 2 – 7757892538</a></div></div>`).join('')||'<div class="panel empty">सध्या उपलब्ध गाड्यांची नोंद नाही. नवीन गाड्यांसाठी नंतर पुन्हा भेट द्या.</div>';
 }
+let publicGalleryState={vehicleId:null,index:0};
+function getPublicVehicle(id){
+ const pools=[publicVehiclesData,db.vehicles||[],db.customerVehicles||[]];
+ for(const pool of pools){
+  const found=Array.isArray(pool)?pool.find(x=>x&&String(x.id)===String(id)):Object.values(pool||{}).find(x=>x&&String(x.id)===String(id));
+  if(found)return found;
+ }
+ return null;
+}
+function publicVehicle(id){
+ const v=getPublicVehicle(id);
+ if(!v){alert('गाडीची माहिती सापडली नाही. पेज रिफ्रेश करून पुन्हा प्रयत्न करा.');return;}
+ publicGalleryState={vehicleId:String(id),index:0};
+ renderPublicGallery(v);
+}
+function renderPublicGallery(v){
+ const media=(Array.isArray(v.media)?v.media:[]).filter(m=>m&&m.url);
+ const i=media.length?((publicGalleryState.index%media.length)+media.length)%media.length:0;
+ publicGalleryState.index=i;
+ const m=media[i];
+ const video=!!(m&&((m.type||'').startsWith('video/')||/\.(mp4|webm|mov|m4v)(\?|$)/i.test(m.url)));
+ const viewer=!m?'<div class="empty">फोटो / व्हिडिओ उपलब्ध नाही.</div>':video
+  ? `<video controls playsinline style="width:100%;max-height:55vh;object-fit:contain;background:#111;border-radius:12px" src="${esc(m.url)}"></video>`
+  : `<img alt="${esc(v.name)} फोटो ${i+1}" style="width:100%;max-height:55vh;object-fit:contain;background:#eef0f3;border-radius:12px" src="${esc(m.url)}">`;
+ const controls=media.length>1?`<div class="row" style="margin:10px 0"><button class="light" style="flex:1" onclick="movePublicMedia(-1)">← मागचा</button><b style="flex:1;text-align:center">${i+1} / ${media.length}</b><button class="light" style="flex:1" onclick="movePublicMedia(1)">पुढचा →</button></div>`:'';
+ const thumbs=media.length>1?`<div style="display:flex;gap:7px;overflow-x:auto;padding:5px 0">${media.map((item,n)=>`<button class="light" style="padding:3px;min-width:64px;border:2px solid ${n===i?'#d6a84f':'#e5e7eb'}" onclick="showPublicMedia(${n})">${((item.type||'').startsWith('video/')||/\.(mp4|webm|mov|m4v)(\?|$)/i.test(item.url))?'🎬 व्हिडिओ '+(n+1):`<img src="${esc(item.url)}" alt="फोटो ${n+1}" style="width:56px;height:46px;object-fit:cover;border-radius:6px">`}</button>`).join('')}</div>`:'';
+ openModal(`<h3>${esc(v.name||'गाडी')}</h3><p class="muted">${esc(v.year||'')} · ${esc(v.fuel||'')} · ${esc(v.reg||'')}</p>${viewer}${controls}${thumbs}<p>मालक: <b>${esc(v.owner||'माहिती नाही')}</b></p><p>किंमत: <b>${money(v.ask)}</b></p><p>🛡️ इन्शुरन्स: ${esc(v.insurance||'माहिती नाही')}</p><p>📋 पासिंग: ${esc(v.passing||'माहिती नाही')}</p>${v.papers?`<p>${esc(v.papers)}</p>`:''}<button class="gold wide" onclick="shareVehicle('${esc(v.id)}')">शेअर करा</button>`);
+}
+function movePublicMedia(delta){const v=getPublicVehicle(publicGalleryState.vehicleId);if(!v)return;const media=(v.media||[]).filter(m=>m&&m.url);if(!media.length)return;publicGalleryState.index=(publicGalleryState.index+delta+media.length)%media.length;renderPublicGallery(v);}
+function showPublicMedia(index){const v=getPublicVehicle(publicGalleryState.vehicleId);if(!v)return;publicGalleryState.index=index;renderPublicGallery(v);}
 function openStaffLogin(){document.getElementById('publicView').classList.add('hidden');document.getElementById('loginView').classList.remove('hidden');refreshLogin();}
 function staffLogin(){openStaffLogin();}
 function refreshLogin(){document.getElementById('loginTitle').textContent='SAVI MOTORS Login';document.getElementById('loginDesc').textContent='Admin किंवा Staff Email ID आणि Password ने लॉगिन करा.';document.getElementById('loginSubmit').textContent='लॉगिन';}
@@ -176,8 +206,15 @@ function shareAppLink(){
   shareTextSafe('🚘 SAVI MOTORS | वाहन बाजार, मंचर येथे उपलब्ध गाड्या पाहण्यासाठी लिंक:');
 }
 function shareVehicle(id){
-  const v=(window.publicVehiclesData||[]).find(x=>String(x.id)===String(id));
-  if(!v){ alert('गाडीची माहिती सापडली नाही.'); return; }
+  // Public cards can be rendered from Firebase data or the local vehicle list.
+  const pools=[publicVehiclesData, db.vehicles||[], db.customerVehicles||[]];
+  let v=null;
+  for(const pool of pools){
+    if(Array.isArray(pool)) v=pool.find(x=>x && String(x.id)===String(id));
+    else if(pool && typeof pool==='object') v=Object.values(pool).find(x=>x && String(x.id)===String(id));
+    if(v) break;
+  }
+  if(!v){ alert('गाडीची माहिती सापडली नाही. कृपया पेज रिफ्रेश करून पुन्हा प्रयत्न करा.'); return; }
   const details='🚘 SAVI MOTORS | '+(v.name||'गाडी')+'\nकिंमत: '+(v.ask?money(v.ask):'चौकशी करा')+'\nवर्ष: '+(v.year||'माहिती नाही')+'\nइंधन: '+(v.fuel||'माहिती नाही')+'\nमालक: '+(v.owner||'माहिती नाही')+'\nगाडीची माहिती पाहा:';
   shareTextSafe(details,'SAVI MOTORS - '+(v.name||'गाडी'));
 }

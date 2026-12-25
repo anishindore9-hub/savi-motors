@@ -164,14 +164,23 @@ function setSaviVisitorStatus(message){
  try{localStorage.setItem('saviVisitorStatus',message);}catch(e){}
  const el=document.getElementById('visitorStatus');
  if(el)el.textContent=message;
+ const debugEl=document.getElementById('visitorDebugStatus');
+ if(debugEl)debugEl.textContent=message;
+}
+if(new URLSearchParams(location.search).get('visitorcheck')==='1'){
+ const box=document.createElement('div');
+ box.id='visitorDebugBox';
+ box.className='notice';
+ box.innerHTML='<b>Website Visitor तपासणी</b><div id="visitorDebugStatus">नोंदणीची स्थिती तपासत आहे…</div>';
+ document.getElementById('publicView')?.prepend(box);
 }
 function recordVisitorVisit(user){
- if(!user||!user.uid)return Promise.resolve();
+ if(!user||!user.uid){setSaviVisitorStatus('Visitor नोंद अयशस्वी: Anonymous user UID उपलब्ध नाही.');return Promise.resolve();}
  const path='visitorLogs/'+saviLocalDateKey()+'/'+user.uid;
- setSaviVisitorStatus('Visitor नोंदणी सुरू आहे…');
+ setSaviVisitorStatus('Anonymous Login यशस्वी. Visitor नोंदणी सुरू आहे…');
  return rtdb.ref(path).set(true)
   .then(()=>{setSaviVisitorStatus('Visitor नोंद यशस्वी झाली.');console.info(window.__saviVisitorStatus);})
-  .catch(e=>{setSaviVisitorStatus('Visitor नोंद अयशस्वी: '+e.message);console.warn(window.__saviVisitorStatus);});
+  .catch(e=>{setSaviVisitorStatus('Visitor नोंद अयशस्वी: '+(e.code||'')+' '+e.message);console.warn(window.__saviVisitorStatus);});
 }
 async function loadVisitorStats(){
  const totalEl=document.getElementById('visitorTotal'),todayEl=document.getElementById('visitorToday'),statusEl=document.getElementById('visitorStatus');
@@ -182,7 +191,7 @@ async function loadVisitorStats(){
    Object.values(logs).forEach(day=>{if(day&&typeof day==='object')Object.keys(day).forEach(uid=>unique.add(uid));});
    totalEl.textContent=unique.size.toLocaleString('en-IN');
    todayEl.textContent=Object.keys(logs[saviLocalDateKey()]||{}).length.toLocaleString('en-IN');
-   if(statusEl)statusEl.textContent='डेटाबेस वाचन यशस्वी. '+(localStorage.getItem('saviVisitorStatus')||window.__saviVisitorStatus||('एकूण नोंदी: '+unique.size));
+   if(statusEl)statusEl.textContent='डेटाबेस वाचन यशस्वी. एकूण Unique Visitors: '+unique.size+' · आजचे: '+Object.keys(logs[saviLocalDateKey()]||{}).length;
  }catch(e){totalEl.textContent='—';todayEl.textContent='—';if(statusEl)statusEl.textContent='Visitor डेटा वाचता आला नाही: '+e.message;console.warn('Visitor stats load failed:',e.message);}
 }
 auth.onAuthStateChanged(async user=>{

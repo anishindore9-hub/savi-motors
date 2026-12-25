@@ -1,6 +1,6 @@
 'use strict';
 function openVehicleInfo(){
-  if(!window.db || !db.session || !['admin','staff'].includes(db.session.role)){alert('ही सुविधा फक्त Admin आणि Staff साठी आहे.');return;}
+  if(typeof db==='undefined' || !db.session || !['admin','staff'].includes(db.session.role)){alert('ही सुविधा फक्त Admin आणि Staff साठी आहे.');return;}
   openModal('<h3>🚘 Vehicle Information</h3><p class="muted">वाहन नोंदणी क्रमांक टाका.</p><label>वाहन क्रमांक</label><input id="saviRcNumber" maxlength="15" placeholder="MH14AB1234" style="text-transform:uppercase"><button class="gold wide" id="saviRcSearch" onclick="searchSaviVehicleInfo()">माहिती शोधा</button><p id="saviRcStatus" class="muted" aria-live="polite"></p><div id="saviRcResult"></div>');
 }
 function searchSaviVehicleInfo(){

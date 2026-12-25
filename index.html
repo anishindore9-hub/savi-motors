@@ -138,7 +138,25 @@ function renderPublicGallery(v){
   : `<img alt="${esc(v.name)} फोटो ${i+1}" style="width:100%;max-height:55vh;object-fit:contain;background:#eef0f3;border-radius:12px" src="${esc(m.url)}">`;
  const controls=media.length>1?`<div class="row" style="margin:10px 0"><button class="light" style="flex:1" onclick="movePublicMedia(-1)">← मागचा</button><b style="flex:1;text-align:center">${i+1} / ${media.length}</b><button class="light" style="flex:1" onclick="movePublicMedia(1)">पुढचा →</button></div>`:'';
  const thumbs=media.length>1?`<div style="display:flex;gap:7px;overflow-x:auto;padding:5px 0">${media.map((item,n)=>`<button class="light" style="padding:3px;min-width:64px;border:2px solid ${n===i?'#d6a84f':'#e5e7eb'}" onclick="showPublicMedia(${n})">${((item.type||'').startsWith('video/')||/\.(mp4|webm|mov|m4v)(\?|$)/i.test(item.url))?'🎬 व्हिडिओ '+(n+1):`<img src="${esc(item.url)}" alt="फोटो ${n+1}" style="width:56px;height:46px;object-fit:cover;border-radius:6px">`}</button>`).join('')}</div>`:'';
- openModal(`<h3>${esc(v.name||'गाडी')}</h3><p class="muted">${esc(v.year||'')} · ${esc(v.fuel||'')} · ${esc(v.reg||'')}</p>${viewer}${controls}${thumbs}<p>मालक: <b>${esc(v.owner||'माहिती नाही')}</b></p><p>किंमत: <b>${money(v.ask)}</b></p><p>🛡️ Insurance: ${esc(v.insuranceDate||v.insurance||'माहिती नाही')} · <b>${esc(expiryStatus(v.insuranceDate))}</b></p><p>📋 Passing: ${esc(v.passingDate||v.passing||'माहिती नाही')} · <b>${esc(expiryStatus(v.passingDate))}</b></p>${v.papers?`<p>${esc(v.papers)}</p>`:''}${db.session&&staffDocsForVehicle(v).length?`<div class="section">📄 गाडीचे Documents</div>${staffDocsForVehicle(v).map(d=>`<div class="item"><b>${esc(d.type||'Document')}</b><div class="muted">Expiry: ${esc(d.expiry||'माहिती नाही')}</div><a class="contact-link" href="${esc(d.url)}" target="_blank" rel="noopener">Document उघडा</a></div>`).join('')}`:''}${db.session?`<button class="light wide" onclick="printVehicleDetails('${esc(v.id)}')">📄 ग्राहकासाठी PDF / Print</button>`:''}<button class="gold wide" onclick="shareVehicle('${esc(v.id)}')">WhatsApp / Share</button>`);
+ const downloadButton=m&&!video?`<button class="gold wide" style="margin:8px 0" onclick="downloadPublicPhoto()">⬇️ फोटो Download करा</button>`:'';
+ openModal(`<h3>${esc(v.name||'गाडी')}</h3><p class="muted">${esc(v.year||'')} · ${esc(v.fuel||'')} · ${esc(v.reg||'')}</p>${viewer}${downloadButton}${controls}${thumbs}<p>मालक: <b>${esc(v.owner||'माहिती नाही')}</b></p><p>किंमत: <b>${money(v.ask)}</b></p><p>🛡️ Insurance: ${esc(v.insuranceDate||v.insurance||'माहिती नाही')} · <b>${esc(expiryStatus(v.insuranceDate))}</b></p><p>📋 Passing: ${esc(v.passingDate||v.passing||'माहिती नाही')} · <b>${esc(expiryStatus(v.passingDate))}</b></p>${v.papers?`<p>${esc(v.papers)}</p>`:''}${db.session&&staffDocsForVehicle(v).length?`<div class="section">📄 गाडीचे Documents</div>${staffDocsForVehicle(v).map(d=>`<div class="item"><b>${esc(d.type||'Document')}</b><div class="muted">Expiry: ${esc(d.expiry||'माहिती नाही')}</div><a class="contact-link" href="${esc(d.url)}" target="_blank" rel="noopener">Document उघडा</a></div>`).join('')}`:''}${db.session?`<button class="light wide" onclick="printVehicleDetails('${esc(v.id)}')">📄 ग्राहकासाठी PDF / Print</button>`:''}<button class="gold wide" onclick="shareVehicle('${esc(v.id)}')">WhatsApp / Share</button>`);
+}
+async function downloadPublicPhoto(){
+ const v=getPublicVehicle(publicGalleryState.vehicleId);
+ const media=(v&&Array.isArray(v.media)?v.media:[]).filter(x=>x&&x.url);
+ const m=media[publicGalleryState.index];
+ if(!m||((m.type||'').startsWith('video/')||/\\.(mp4|webm|mov|m4v)(\\?|$)/i.test(m.url))){alert('डाउनलोडसाठी फोटो उपलब्ध नाही.');return;}
+ try{
+  const response=await fetch(m.url);
+  if(!response.ok)throw new Error('फोटो मिळाला नाही');
+  const blob=await response.blob();
+  const objectUrl=URL.createObjectURL(blob);
+  const a=document.createElement('a');a.href=objectUrl;
+  const ext=(blob.type.split('/')[1]||'jpg').split(';')[0];
+  a.download='SAVI-MOTORS-'+String(v.name||'Vehicle').replace(/[^a-z0-9अ-ह_-]/gi,'-')+'-'+(publicGalleryState.index+1)+'.'+ext;
+  document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(objectUrl),1500);
+ }catch(err){alert('फोटो डाउनलोड झाला नाही. कृपया पुन्हा प्रयत्न करा.');}
 }
 function movePublicMedia(delta){const v=getPublicVehicle(publicGalleryState.vehicleId);if(!v)return;const media=(v.media||[]).filter(m=>m&&m.url);if(!media.length)return;publicGalleryState.index=(publicGalleryState.index+delta+media.length)%media.length;renderPublicGallery(v);}
 function showPublicMedia(index){const v=getPublicVehicle(publicGalleryState.vehicleId);if(!v)return;publicGalleryState.index=index;renderPublicGallery(v);}

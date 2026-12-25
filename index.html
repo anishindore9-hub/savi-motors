@@ -167,13 +167,7 @@ function setSaviVisitorStatus(message){
  const debugEl=document.getElementById('visitorDebugStatus');
  if(debugEl)debugEl.textContent=message;
 }
-if(new URLSearchParams(location.search).get('visitorcheck')==='1'){
- const box=document.createElement('div');
- box.id='visitorDebugBox';
- box.className='notice';
- box.innerHTML='<b>Website Visitor तपासणी</b><div id="visitorDebugStatus">नोंदणीची स्थिती तपासत आहे…</div>';
- document.getElementById('publicView')?.prepend(box);
-}
+// Diagnostic status is intentionally kept out of the public customer page.
 function recordVisitorVisit(user){
  if(!user||!user.uid){setSaviVisitorStatus('Visitor नोंद अयशस्वी: Anonymous user UID उपलब्ध नाही.');return Promise.resolve();}
  const path='visitorLogs/'+saviLocalDateKey()+'/'+user.uid;

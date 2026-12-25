@@ -145,23 +145,27 @@ async function downloadPublicPhoto(){
  const v=getPublicVehicle(publicGalleryState.vehicleId);
  const media=(v&&Array.isArray(v.media)?v.media:[]).filter(x=>x&&x.url);
  const m=media[publicGalleryState.index];
- if(!m||((m.type||'').startsWith('video/')||/\\.(mp4|webm|mov|m4v)(\\?|$)/i.test(m.url))){alert('डाउनलोडसाठी फोटो उपलब्ध नाही.');return;}
+ if(!m||((m.type||'').startsWith('video/')||/\\.(mp4|webm|mov|m4v)(\\?|$)/i.test(m.url))){alert('सेव्ह करण्यासाठी फोटो उपलब्ध नाही.');return;}
+ const filename='SAVI-MOTORS-'+String(v.name||'Vehicle').replace(/[^a-z0-9अ-ह_-]/gi,'-')+'-'+(publicGalleryState.index+1)+'.jpg';
  try{
-  const response=await fetch(m.url);
+  const response=await fetch(m.url,{mode:'cors'});
   if(!response.ok)throw new Error('फोटो मिळाला नाही');
   const blob=await response.blob();
-  const ext=(blob.type.split('/')[1]||'jpg').split(';')[0];
-  const filename='SAVI-MOTORS-'+String(v.name||'Vehicle').replace(/[^a-z0-9अ-ह_-]/gi,'-')+'-'+(publicGalleryState.index+1)+'.'+ext;
   const file=new File([blob],filename,{type:blob.type||'image/jpeg'});
   if(navigator.share&&navigator.canShare&&navigator.canShare({files:[file]})){
-   try{await navigator.share({files:[file],title:'SAVI MOTORS फोटो'});return;}
-   catch(shareErr){if(shareErr&&shareErr.name==='AbortError')return;throw shareErr;}
+   await navigator.share({files:[file],title:'SAVI MOTORS फोटो'});
+   return;
   }
-  const objectUrl=URL.createObjectURL(blob);
-  const a=document.createElement('a');a.href=objectUrl;a.download=filename;
-  document.body.appendChild(a);a.click();a.remove();
-  setTimeout(()=>URL.revokeObjectURL(objectUrl),1500);
- }catch(err){alert('फोटो सेव्ह झाला नाही. कृपया पुन्हा प्रयत्न करा.');}
+  // Avoid triggering the browser's Save As / Downloads flow.
+  // Open the image itself so the customer can use the phone's image-save action.
+  window.open(m.url,'_blank','noopener');
+  alert('फोटो उघडला आहे. फोटोवर थोडा वेळ दाबून ठेवा आणि “Download image” निवडा. तो फोनच्या Gallery मध्ये दिसू शकतो.');
+ }catch(err){
+  if(err&&err.name==='AbortError')return;
+  // If cross-origin fetch is blocked, still open the original image without forcing a download.
+  window.open(m.url,'_blank','noopener');
+  alert('फोटो उघडला आहे. फोटोवर थोडा वेळ दाबून ठेवा आणि “Download image” निवडा.');
+ }
 }
 function movePublicMedia(delta){const v=getPublicVehicle(publicGalleryState.vehicleId);if(!v)return;const media=(v.media||[]).filter(m=>m&&m.url);if(!media.length)return;publicGalleryState.index=(publicGalleryState.index+delta+media.length)%media.length;renderPublicGallery(v);}
 function showPublicMedia(index){const v=getPublicVehicle(publicGalleryState.vehicleId);if(!v)return;publicGalleryState.index=index;renderPublicGallery(v);}

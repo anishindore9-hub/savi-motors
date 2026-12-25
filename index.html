@@ -159,22 +159,30 @@ function saviLocalDateKey(){
  return v.year+'-'+v.month+'-'+v.day;
 }
 window.__saviVisitorStatus=window.__saviVisitorStatus||'Visitor नोंदणी सुरू आहे.';
+function setSaviVisitorStatus(message){
+ window.__saviVisitorStatus=message;
+ try{localStorage.setItem('saviVisitorStatus',message);}catch(e){}
+ const el=document.getElementById('visitorStatus');
+ if(el)el.textContent=message;
+}
 function recordVisitorVisit(user){
  if(!user||!user.uid)return Promise.resolve();
- return rtdb.ref('visitorLogs/'+saviLocalDateKey()+'/'+user.uid).set(true)
-  .then(()=>{window.__saviVisitorStatus='Visitor नोंद यशस्वी झाली.';console.info(window.__saviVisitorStatus);})
-  .catch(e=>{window.__saviVisitorStatus='Visitor नोंद अयशस्वी: '+e.message;console.warn(window.__saviVisitorStatus);});
+ const path='visitorLogs/'+saviLocalDateKey()+'/'+user.uid;
+ setSaviVisitorStatus('Visitor नोंदणी सुरू आहे…');
+ return rtdb.ref(path).set(true)
+  .then(()=>{setSaviVisitorStatus('Visitor नोंद यशस्वी झाली.');console.info(window.__saviVisitorStatus);})
+  .catch(e=>{setSaviVisitorStatus('Visitor नोंद अयशस्वी: '+e.message);console.warn(window.__saviVisitorStatus);});
 }
 async function loadVisitorStats(){
  const totalEl=document.getElementById('visitorTotal'),todayEl=document.getElementById('visitorToday'),statusEl=document.getElementById('visitorStatus');
  if(!isAdmin()||!totalEl||!todayEl)return;
- totalEl.textContent='…';todayEl.textContent='…';if(statusEl)statusEl.textContent=window.__saviVisitorStatus||'स्थिती तपासत आहे…';
+ totalEl.textContent='…';todayEl.textContent='…';if(statusEl)statusEl.textContent=(localStorage.getItem('saviVisitorStatus')||window.__saviVisitorStatus||'Visitor नोंदी तपासत आहे…');
  try{
    const snap=await rtdb.ref('visitorLogs').once('value'),logs=snap.val()||{},unique=new Set();
    Object.values(logs).forEach(day=>{if(day&&typeof day==='object')Object.keys(day).forEach(uid=>unique.add(uid));});
    totalEl.textContent=unique.size.toLocaleString('en-IN');
    todayEl.textContent=Object.keys(logs[saviLocalDateKey()]||{}).length.toLocaleString('en-IN');
-   if(statusEl)statusEl.textContent='डेटाबेस वाचन यशस्वी. '+(window.__saviVisitorStatus||'');
+   if(statusEl)statusEl.textContent='डेटाबेस वाचन यशस्वी. '+(localStorage.getItem('saviVisitorStatus')||window.__saviVisitorStatus||('एकूण नोंदी: '+unique.size));
  }catch(e){totalEl.textContent='—';todayEl.textContent='—';if(statusEl)statusEl.textContent='Visitor डेटा वाचता आला नाही: '+e.message;console.warn('Visitor stats load failed:',e.message);}
 }
 auth.onAuthStateChanged(async user=>{
@@ -182,7 +190,7 @@ auth.onAuthStateChanged(async user=>{
    db.session=null;showPublic();
    if(!window.__saviAnonStarting){
      window.__saviAnonStarting=true;
-     auth.signInAnonymously().catch(e=>{window.__saviVisitorStatus='Anonymous sign-in अयशस्वी: '+e.message;console.warn(window.__saviVisitorStatus);}).finally(()=>{window.__saviAnonStarting=false;});
+     auth.signInAnonymously().catch(e=>{setSaviVisitorStatus('Anonymous sign-in अयशस्वी: '+e.message);console.warn(window.__saviVisitorStatus);}).finally(()=>{window.__saviAnonStarting=false;});
    }
    return;
  }

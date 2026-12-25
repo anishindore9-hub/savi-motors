@@ -41,17 +41,27 @@ hr{border-top-color:#3d382f}a{color:#edc66f}
 
 </style>
 <style id="savi-welcome-splash-style">
-#saviWelcomeSplash{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at center,#292116 0%,#08090c 72%);color:#f4d68e;transition:opacity .35s ease,visibility .35s ease}
+#saviWelcomeSplash{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;overflow:hidden;background:radial-gradient(ellipse at 50% 42%,#382b16 0%,#17130d 34%,#07080b 76%);color:#f6dda0;transition:opacity .55s ease,visibility .55s ease}
+#saviWelcomeSplash:before,#saviWelcomeSplash:after{content:"";position:absolute;width:min(78vw,390px);aspect-ratio:1;border:1px solid #d6ad5540;border-radius:50%;animation:saviOrbit 9s linear infinite}
+#saviWelcomeSplash:after{width:min(96vw,480px);border-color:#d6ad5520;animation-duration:14s;animation-direction:reverse}
 #saviWelcomeSplash.hide{opacity:0;visibility:hidden;pointer-events:none}
-#saviWelcomeSplash .welcome-inner{text-align:center;padding:28px;animation:saviWelcomeIn .5s ease both}
-#saviWelcomeSplash .welcome-mark{font-size:34px;margin-bottom:14px}
-#saviWelcomeSplash .welcome-title{font-size:clamp(25px,7vw,36px);font-weight:900;letter-spacing:.5px}
-#saviWelcomeSplash .welcome-sub{font-size:15px;color:#eee3c8;margin-top:10px}
-@keyframes saviWelcomeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+#saviWelcomeSplash .welcome-inner{position:relative;z-index:1;text-align:center;padding:30px 22px;animation:saviWelcomeIn 1s cubic-bezier(.2,.8,.2,1) both}
+#saviWelcomeSplash .welcome-mark{font-size:clamp(48px,13vw,72px);line-height:1.2;margin-bottom:12px;filter:drop-shadow(0 0 18px #d6ad5580);animation:saviCarReveal 1.15s ease both}
+#saviWelcomeSplash .welcome-title{font-size:clamp(26px,7vw,39px);font-weight:950;letter-spacing:1.4px;text-shadow:0 0 22px #d6ad5570;animation:saviGoldReveal 1.2s .2s both}
+#saviWelcomeSplash .welcome-line{width:0;height:2px;margin:17px auto 13px;background:linear-gradient(90deg,transparent,#f7df9b,#b88732,transparent);animation:saviLineReveal .8s .65s ease forwards}
+#saviWelcomeSplash .welcome-sub{font-size:14px;letter-spacing:2.5px;color:#e8d4a5;margin-top:0;opacity:0;animation:saviSubReveal .7s .9s ease forwards}
+#saviWelcomeSplash .welcome-tag{margin-top:22px;font-size:10px;letter-spacing:3px;color:#bda36d;opacity:0;animation:saviSubReveal .7s 1.15s ease forwards}
+@keyframes saviWelcomeIn{from{opacity:0;transform:translateY(22px) scale(.96)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes saviCarReveal{from{opacity:0;transform:translateX(-45px) scale(.8)}to{opacity:1;transform:translateX(0) scale(1)}}
+@keyframes saviGoldReveal{from{opacity:0;letter-spacing:8px;filter:blur(5px)}to{opacity:1;letter-spacing:1.4px;filter:blur(0)}}
+@keyframes saviLineReveal{to{width:min(65vw,250px)}}
+@keyframes saviSubReveal{to{opacity:1}}
+@keyframes saviOrbit{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){#saviWelcomeSplash:before,#saviWelcomeSplash:after,#saviWelcomeSplash .welcome-inner,#saviWelcomeSplash .welcome-mark,#saviWelcomeSplash .welcome-title,#saviWelcomeSplash .welcome-line,#saviWelcomeSplash .welcome-sub,#saviWelcomeSplash .welcome-tag{animation:none;opacity:1}#saviWelcomeSplash .welcome-line{width:min(65vw,250px)}}
 </style>
 </head><body>
 <audio id="saviWelcomeAudio" src="welcome.mp3" preload="auto" autoplay playsinline></audio>
-<div id="saviWelcomeSplash" aria-label="सावी मोटर्समध्ये आपले स्वागत आहे"><div class="welcome-inner"><div class="welcome-mark">🌹🙏🏻</div><div class="welcome-title">सावी मोटर्समध्ये आपले स्वागत आहे!</div></div></div>
+<div id="saviWelcomeSplash" aria-label="सावी मोटर्समध्ये आपले स्वागत आहे"><div class="welcome-inner"><div class="welcome-mark">🚘</div><div class="welcome-title">SAVI MOTORS</div><div class="welcome-line"></div><div class="welcome-sub">वाहन बाजार · मंचर</div><div class="welcome-tag">आपले मनःपूर्वक स्वागत आहे</div></div></div>
 <header><div class="topline"><div><div class="brand">🚘 SAVI MOTORS</div><div class="sub">वाहन बाजार · मंचर</div></div><div class="top-actions"><span class="pill" id="rolePill">ग्राहकांसाठी खुले</span></div></div></header>
 <div id="publicView" class="wrap"><div class="section">सावी मोटर्समध्ये आपले स्वागत आहे!</div><p class="muted">मंचर येथे उपलब्ध वाहनांची माहिती, फोटो आणि व्हिडिओ पाहा. चौकशीसाठी थेट संपर्क करा.</p><div class="public-actions"><button class="light wide" id="enableCustomerAlerts" onclick="enableCustomerAlerts()">🔔 नवीन गाडीच्या सूचना सुरू करा</button></div><div class="public-actions"><a class="contact-link wide" style="background:#2563eb" href="https://www.google.com/maps/search/?api=1&query=Savi+Motors%2C+Shop+No+1%2C+Near+HP+Petrol+Pump%2C+Old+Pune+Nashik+Highway%2C+Manchar%2C+Maharashtra+410503" target="_blank" rel="noopener">📍 SAVI MOTORS Location – Google Maps</a></div><div class="public-actions compact-actions"><a class="contact-link compact-btn" style="background:#9b2c83" href="https://www.instagram.com/savi_motors_manchar?hvrq=MTIwbjZyc2poYzZyMA==" target="_blank" rel="noopener">📸 Instagram</a><a class="contact-link compact-btn" style="background:#15803d" href="https://chat.whatsapp.com/JvWg5g68QM53ug3qAeoPwr?s=cl&p=i&mlu=4&ilr=4&iam=2" target="_blank" rel="noopener">👥 WhatsApp Group</a></div><div class="public-actions compact-actions app-actions"><a class="contact-link compact-btn" href="app-release.apk" download="SAVI-MOTORS.apk">📲 APK Download</a><button class="gold compact-btn" onclick="shareAppLink()">🔗 Share Website Link</button></div><div class="public-search"><input id="publicVehicleSearch" type="search" placeholder="🔍 गाडीचे नाव किंवा कंपनी शोधा" aria-label="गाडी शोधा" oninput="filterPublicVehicles()"></div><div id="publicVehicles"></div><div class="section">🔔 नवीन गाड्यांच्या सूचना</div><div id="customerNoticeHistory"></div></div>
 <div id="loginView" class="wrap login hidden"><div class="panel"><h2 id="loginTitle">स्वागत आहे!</h2><p class="muted" id="loginDesc">पहिल्यांदा मालकाचा पासवर्ड तयार करा.</p><form id="loginForm"><div><label>ई-मेल</label><input id="loginEmail" type="email" value="anishindore9@gmail.com" required autocomplete="username"><label>पासवर्ड</label><input id="loginPass" type="password" placeholder="Firebase पासवर्ड" required autocomplete="current-password"></div><button class="gold wide" type="submit" id="loginSubmit">Admin लॉगिन</button></form><p class="muted">Admin किंवा Staff — Email ID + Password वापरा.</p><p class="muted">सुरक्षित Admin प्रवेश · Firebase ऑनलाइन डेटाबेस</p></div></div>

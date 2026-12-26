@@ -207,6 +207,116 @@ header{background:linear-gradient(112deg,#061633 0%,#0b3470 58%,#06152d 100%);bo
 #page button:focus-visible,#modal button:focus-visible,#loginView button:focus-visible,#publicView button:focus-visible{outline:3px solid #e8c66e;outline-offset:2px}
 </style>
 
+
+<style id="savi-full-page-colour-columns">
+/* SAVI MOTORS: colour-filled dashboard and every in-app option.
+   Existing wordmark, logo, data, calculations and app behaviour are untouched. */
+#page{
+ color:#10213d;
+}
+#page .section{
+ color:#0a2b5c!important;
+ background:linear-gradient(100deg,#e4eefc 0%,#f5f8fd 76%,#fff 100%);
+ border:1px solid #cbd9ec;
+ border-left:5px solid #d6ad55;
+ border-radius:12px;
+ padding:10px 13px;
+ box-shadow:0 3px 10px #0b2b5910;
+}
+#page .section:before{display:none!important}
+#page .panel,#page .stat,#page .item,#page .public-card,
+#page .notice,#page .empty,#page fieldset,#page details{
+ border-radius:15px;
+ box-shadow:0 4px 14px #0b2b5910;
+}
+#page .panel{
+ background:linear-gradient(145deg,#fff 0%,#edf4ff 100%)!important;
+ border:1px solid #b9cce6!important;
+ border-top:4px solid #0b3470!important;
+ color:#10213d!important;
+}
+#page .item{
+ background:linear-gradient(135deg,#fff 0%,#fff8e7 100%)!important;
+ border:1px solid #e7cf91!important;
+ border-left:4px solid #d6ad55!important;
+ color:#10213d!important;
+}
+#page .stat{
+ background:linear-gradient(145deg,#e6f1ff 0%,#fff 100%)!important;
+ border:1px solid #b9cde8!important;
+ border-top:4px solid #d6ad55!important;
+ color:#10213d!important;
+}
+#page .stat strong{color:#0b3470!important}
+#page .stat small,#page .muted{color:#586b87!important}
+#page .item b,#page .panel b,#page .public-card h3{color:#0b2b59}
+#page .grid{gap:11px}
+#page .grid>.panel:nth-child(4n+1),
+#page .grid>.item:nth-child(4n+1){background:linear-gradient(145deg,#e5f0ff,#fff)!important;border-color:#b8d0ef!important}
+#page .grid>.panel:nth-child(4n+2),
+#page .grid>.item:nth-child(4n+2){background:linear-gradient(145deg,#fff3d4,#fff)!important;border-color:#e8ce8c!important}
+#page .grid>.panel:nth-child(4n+3),
+#page .grid>.item:nth-child(4n+3){background:linear-gradient(145deg,#e5f6eb,#fff)!important;border-color:#b5dfc2!important}
+#page .grid>.panel:nth-child(4n),
+#page .grid>.item:nth-child(4n){background:linear-gradient(145deg,#f0eaff,#fff)!important;border-color:#d1c1f0!important}
+#page .row>.panel,#page .row>.item,#page .row>.stat{
+ background:linear-gradient(145deg,#eaf2ff,#fff)!important;
+ border:1px solid #c3d3e9!important;
+ border-top:3px solid #d6ad55!important;
+ border-radius:13px;
+ padding:10px;
+}
+#page .tag{background:#fff0c5!important;color:#76500d!important;border:1px solid #e5c878!important}
+#page .notice{background:linear-gradient(110deg,#fff4d5,#fffaf0)!important;border:1px solid #e8c66e!important;color:#684a12!important}
+#page .empty{background:linear-gradient(135deg,#edf4ff,#fff)!important;border:1px dashed #aebfda!important;color:#536783!important;padding:20px}
+#page table{
+ width:100%;border-collapse:separate;border-spacing:0;overflow:hidden;
+ border:1px solid #b9cbe2;border-radius:13px;background:#fff;color:#10213d;
+ box-shadow:0 4px 13px #0b2b5910
+}
+#page table thead th,#page table th{
+ background:linear-gradient(110deg,#071a38,#0d3976)!important;
+ color:#ffe7ad!important;border-color:#34557f!important;font-weight:900
+}
+#page table td{background:#fff;color:#10213d;border-bottom:1px solid #dce5f1}
+#page table tbody tr:nth-child(even) td{background:#edf4ff}
+#page table tbody tr:nth-child(odd) td:first-child{border-left:3px solid #d6ad55}
+#page table td:nth-child(even){background-color:#fff9e9}
+#page table tbody tr:nth-child(even) td:nth-child(even){background:#fff2d1}
+#page input,#page select,#page textarea,
+#modal input,#modal select,#modal textarea{
+ background:linear-gradient(180deg,#fff,#f4f8fe)!important;
+ color:#10213d!important;border:1px solid #b9cbe2!important;border-radius:11px;
+}
+#page label,#modal label{color:#17365f!important;font-weight:850}
+#page button,#modal button{
+ border-radius:12px!important;border:1px solid #d6ad55!important;
+ box-shadow:0 3px 10px #0b2b5918!important;font-weight:850;
+}
+#page button.gold,#modal button.gold{background:linear-gradient(135deg,#f8e6ad,#d6ad55)!important;color:#17243b!important}
+#page button.light,#modal button.light{background:linear-gradient(135deg,#eaf3ff,#c9def7)!important;color:#10345f!important;border-color:#91b4df!important}
+#page button.danger,#modal button.danger{background:linear-gradient(135deg,#d83b4d,#a91f32)!important;color:#fff!important;border-color:#f09aa5!important}
+#page .vehicle-photo,#page .vehicle-photo-missing,
+#page .vehicle-admin-photo{border:2px solid #d6ad55;border-radius:13px}
+#page hr{border-color:#d3deec}
+#modal .sheet{
+ background:linear-gradient(150deg,#fff 0%,#edf4ff 100%)!important;
+ color:#10213d!important;border:2px solid #d6ad55!important
+}
+#modal .sheet h2,#modal .sheet h3,#modal .sheet h4{color:#0b2b59!important}
+#modal .close{background:#e5eefb!important;color:#12345d!important}
+#tabs{background:linear-gradient(110deg,#061633,#0b3470 60%,#06152d)!important;border-top:3px solid #d6ad55!important}
+#tabs button{color:#dce8f8!important}
+#tabs button.active{color:#f5cf68!important}
+#loginView .panel{background:linear-gradient(145deg,#fff,#edf4ff)!important;border:1px solid #c3d3e9!important;border-top:4px solid #d6ad55!important}
+#publicView .public-card{background:linear-gradient(145deg,#fff,#edf4ff)!important;border:1px solid #c3d3e9!important;border-top:4px solid #d6ad55!important}
+@media(max-width:520px){
+ #page .panel,#page .item,#page .stat{border-radius:13px}
+ #page table{font-size:12px}
+ #page table td,#page table th{padding:8px 6px}
+}
+</style>
+
 </head><body>
 <audio id="saviWelcomeAudio" src="welcome.mp3" preload="auto" autoplay playsinline></audio>
 <div id="saviWelcomeSplash" aria-label="सावी मोटर्समध्ये आपले स्वागत आहे"><div class="welcome-inner"><div class="welcome-mark"><img src="icon-512.png" alt="SAVI MOTORS Logo"></div><div class="welcome-title savi-wordmark"><span class="savi-word-gold">SAVI</span> <span class="savi-word-white">MOTORS</span></div><div class="welcome-line"></div><div class="welcome-sub">वाहन बाजार · मंचर</div><div class="welcome-tag">आपले मनःपूर्वक स्वागत आहे</div></div></div>

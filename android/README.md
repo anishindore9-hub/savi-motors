@@ -25,3 +25,6 @@ Deploying Cloud Functions requires Firebase CLI authentication and may require u
 ## Current status
 
 The native project and backend source are prepared on the `feature/android-fcm-app` branch. The GitHub Actions build workflow is triggered by this update. The APK still needs a successful Actions build, and the Functions still need an approved deployment.
+
+
+Build retry triggered after fixing duplicate Activity import.

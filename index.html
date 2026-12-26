@@ -630,6 +630,56 @@ header{background:linear-gradient(112deg,#061633 0%,#0b3470 58%,#06152d 100%);bo
 }
 </style>
 
+
+<style id="savi-final-readable-card-contrast">
+/* Final readability pass: keep the navy/gold curves, use saturated card fills and matching text. */
+#page .stat,#page .panel,#page .public-card,#page .notice,#page .empty,
+#modal .panel,#modal .notice,#modal .empty {
+  background-color:#0b2d61 !important;
+  color:#fff4d2 !important;
+}
+#page .grid>.stat:nth-child(4n+1) {background-color:#123f7d!important;color:#fff!important}
+#page .grid>.stat:nth-child(4n+2) {background-color:#f2cf70!important;color:#172b49!important}
+#page .grid>.stat:nth-child(4n+3) {background-color:#08734f!important;color:#fff!important}
+#page .grid>.stat:nth-child(4n) {background-color:#56308a!important;color:#fff!important}
+#page .stat *,#page .panel *,#page .public-card *,#page .notice *,#page .empty *,
+#modal .panel *,#modal .notice *,#modal .empty * {
+  opacity:1 !important;
+  text-shadow:none !important;
+}
+#page .stat:not(:nth-child(4n+2)) :not(button):not(input):not(select):not(textarea),
+#page .panel :not(button):not(input):not(select):not(textarea),
+#page .public-card :not(button):not(input):not(select):not(textarea),
+#page .notice :not(button):not(input):not(select):not(textarea),
+#page .empty :not(button):not(input):not(select):not(textarea),
+#modal .panel :not(button):not(input):not(select):not(textarea),
+#modal .notice :not(button):not(input):not(select):not(textarea),
+#modal .empty :not(button):not(input):not(select):not(textarea) {
+  color:#fff4d2 !important;
+}
+#page .stat:nth-child(4n+2) :not(button):not(input):not(select):not(textarea) {
+  color:#172b49 !important;
+}
+#page .stat strong {font-weight:950!important}
+#page .stat:nth-child(4n+1) strong,#page .stat:nth-child(4n+3) strong,
+#page .stat:nth-child(4n) strong {color:#ffe09a!important}
+#page .panel label,#modal .panel label {color:#ffe09a!important;font-weight:900!important}
+#page .panel input,#page .panel select,#page .panel textarea,
+#modal .panel input,#modal .panel select,#modal .panel textarea {
+  background:#fff!important;color:#10213d!important;border:2px solid #174b8a!important;
+}
+#page .panel input::placeholder,#page .panel textarea::placeholder,
+#modal .panel input::placeholder,#modal .panel textarea::placeholder {
+  color:#52627a!important;opacity:1!important;
+}
+#page .item *,#modal .item * {opacity:1!important;text-shadow:none!important}
+#page .item:not(:has(button)) *,#modal .item:not(:has(button)) * {color:#fff4d2!important}
+#page .item b,#modal .item b {color:#ffe09a!important}
+#page .item .muted,#modal .item .muted {color:#fff4d2!important}
+#page .item button,#modal .item button {color:#fff4d2!important}
+#page .section,#modal .section {color:#ffe6a6!important}
+</style>
+
 </head><body>
 <audio id="saviWelcomeAudio" src="welcome.mp3" preload="auto" autoplay playsinline></audio>
 <div id="saviWelcomeSplash" aria-label="सावी मोटर्समध्ये आपले स्वागत आहे"><div class="welcome-inner"><div class="welcome-mark"><img src="icon-512.png" alt="SAVI MOTORS Logo"></div><div class="welcome-title savi-wordmark"><span class="savi-word-gold">SAVI</span> <span class="savi-word-white">MOTORS</span></div><div class="welcome-line"></div><div class="welcome-sub">वाहन बाजार · मंचर</div><div class="welcome-tag">आपले मनःपूर्वक स्वागत आहे</div></div></div>

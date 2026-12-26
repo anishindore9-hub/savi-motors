@@ -131,6 +131,10 @@ class MainActivity : Activity() {
         if (prefs.getString("registered_uid", null) == prefs.getString("uid", null) &&
             prefs.getString("registered_fcm_token", null) == fcmToken
         ) return
+        val now = System.currentTimeMillis()
+        val lastAttempt = prefs.getLong("last_registration_attempt", 0L)
+        if (now - lastAttempt < 60_000L) return
+        prefs.edit().putLong("last_registration_attempt", now).apply()
         io.execute {
             try {
                 val connection = (URL(REGISTER_URL).openConnection() as HttpURLConnection).apply {
@@ -151,8 +155,6 @@ class MainActivity : Activity() {
                         .putString("registered_uid", prefs.getString("uid", null))
                         .putString("registered_fcm_token", fcmToken)
                         .apply()
-                } else runOnUiThread {
-                    Toast.makeText(this, "Notification registration pending ($code)", Toast.LENGTH_SHORT).show()
                 }
             } catch (_: Exception) { }
         }

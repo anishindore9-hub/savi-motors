@@ -984,6 +984,27 @@ header{background:linear-gradient(112deg,#061633 0%,#0b3470 58%,#06152d 100%);bo
 #publicView .public-search input::placeholder{color:#e4d6b5!important;opacity:1!important}
 #publicView .section{color:#ffd76a!important;text-shadow:0 1px 3px #061a39}
 </style>
+
+<style id="savi-buttons-only-multicolor">
+/* Button-only colour update: keep all cards, columns and page backgrounds unchanged. */
+button{
+  --savi-btn-a:#174b91;--savi-btn-b:#092957;
+  color:#fff0bd!important;-webkit-text-fill-color:#fff0bd!important;
+  border:1px solid #e0bd68!important;
+  background-color:var(--savi-btn-b)!important;
+  background-image:
+    radial-gradient(ellipse 85% 130% at 112% -35%,transparent 0 57%,rgba(255,218,126,.88) 57.5% 58.2%,transparent 58.8%),
+    linear-gradient(125deg,var(--savi-btn-a),var(--savi-btn-b))!important;
+  font-weight:850!important;text-shadow:0 1px 2px rgba(0,0,0,.55)!important;
+}
+button:nth-of-type(6n+1){--savi-btn-a:#245db0;--savi-btn-b:#10336c}
+button:nth-of-type(6n+2){--savi-btn-a:#167451;--savi-btn-b:#08432f}
+button:nth-of-type(6n+3){--savi-btn-a:#6840a5;--savi-btn-b:#38205f}
+button:nth-of-type(6n+4){--savi-btn-a:#a43e50;--savi-btn-b:#641d32}
+button:nth-of-type(6n+5){--savi-btn-a:#a85b1c;--savi-btn-b:#67350e}
+button:nth-of-type(6n){--savi-btn-a:#087b83;--savi-btn-b:#06454d}
+</style>
+
 </head><body>
 <audio id="saviWelcomeAudio" src="welcome.mp3" preload="auto" autoplay playsinline></audio>
 <div id="saviWelcomeSplash" aria-label="सावी मोटर्समध्ये आपले स्वागत आहे"><div class="welcome-inner"><div class="welcome-mark"><img src="icon-512.png" alt="SAVI MOTORS Logo"></div><div class="welcome-title savi-wordmark"><span class="savi-word-gold">SAVI</span> <span class="savi-word-white">MOTORS</span></div><div class="welcome-line"></div><div class="welcome-sub">वाहन बाजार · मंचर</div><div class="welcome-tag">आपले मनःपूर्वक स्वागत आहे</div></div></div>

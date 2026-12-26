@@ -1,6 +1,11 @@
 name: SAVI MOTORS Free Push Notifications
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/notify-poll.js"
+      - ".github/workflows/free-push-notifications.yml"
   schedule:
     - cron: "*/5 * * * *"
   workflow_dispatch:

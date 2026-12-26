@@ -1,12 +1,15 @@
-const admin = require("firebase-admin");
+const { initializeApp, cert } = require("firebase-admin/app");
+const { getDatabase } = require("firebase-admin/database");
+const { getMessaging } = require("firebase-admin/messaging");
 
 const serviceAccount = JSON.parse(process.env.FIREBASE_SERVICE_ACCOUNT);
-admin.initializeApp({
-  credential: admin.credential.cert(serviceAccount),
+const app = initializeApp({
+  credential: cert(serviceAccount),
   databaseURL: "https://savi-motors-default-rtdb.asia-southeast1.firebasedatabase.app"
 });
 
-const db = admin.database();
+const db = getDatabase(app);
+const messaging = getMessaging(app);
 const OWNER_UIDS = [
   "Yr1zFVxBzGcxhk7RTXNaKDRphul2",
   "op3aG9sQv9Y2tv6DBj0sAMJ3XQ42"
@@ -72,7 +75,7 @@ async function sendToUsers(uids, payload, staffData) {
   if (!all.length) return;
   for (let i = 0; i < all.length; i += 500) {
     const batch = all.slice(i, i + 500);
-    const response = await admin.messaging().sendEachForMulticast({
+    const response = await messaging.sendEachForMulticast({
       tokens: batch.map(x => x.token),
       notification: payload,
       android: { priority: "high", notification: { channelId: "savi_updates", sound: "default" } },

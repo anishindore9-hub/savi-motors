@@ -18,14 +18,14 @@ import android.webkit.WebViewClient
 import android.widget.Toast
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
-import androidx.appcompat.app.AppCompatActivity
+import android.app.Activity
 import com.google.firebase.messaging.FirebaseMessaging
 import org.json.JSONObject
 import java.net.HttpURLConnection
 import java.net.URL
 import java.util.concurrent.Executors
 
-class MainActivity : AppCompatActivity() {
+class MainActivity : Activity() {
     private lateinit var webView: WebView
     private var fileCallback: ValueCallback<Array<Uri>>? = null
     private val io = Executors.newSingleThreadExecutor()
@@ -128,6 +128,9 @@ class MainActivity : AppCompatActivity() {
     private fun registerTokenIfReady() {
         val idToken = prefs.getString("id_token", null) ?: return
         val fcmToken = prefs.getString("fcm_token", null) ?: return
+        if (prefs.getString("registered_uid", null) == prefs.getString("uid", null) &&
+            prefs.getString("registered_fcm_token", null) == fcmToken
+        ) return
         io.execute {
             try {
                 val connection = (URL(REGISTER_URL).openConnection() as HttpURLConnection).apply {
@@ -143,7 +146,12 @@ class MainActivity : AppCompatActivity() {
                 }
                 val code = connection.responseCode
                 connection.disconnect()
-                if (code !in 200..299) runOnUiThread {
+                if (code in 200..299) {
+                    prefs.edit()
+                        .putString("registered_uid", prefs.getString("uid", null))
+                        .putString("registered_fcm_token", fcmToken)
+                        .apply()
+                } else runOnUiThread {
                     Toast.makeText(this, "Notification registration pending ($code)", Toast.LENGTH_SHORT).show()
                 }
             } catch (_: Exception) { }

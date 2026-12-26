@@ -36,6 +36,13 @@ jobs:
           mkdir -p android/app
           printf '%s' "$GOOGLE_SERVICES_JSON" > android/app/google-services.json
 
+      - name: Add SAVI MOTORS launcher icon
+        run: |
+          mkdir -p android/app/src/main/res/mipmap-xxxhdpi
+          curl -L --fail --silent --show-error \
+            https://raw.githubusercontent.com/anishindore9-hub/savi-motors/main/icon-512.png \
+            -o android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png
+
       - name: Build debug APK
         working-directory: android
         run: gradle --no-daemon assembleDebug

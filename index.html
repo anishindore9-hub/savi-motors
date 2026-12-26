@@ -817,17 +817,28 @@ header{background:linear-gradient(112deg,#061633 0%,#0b3470 58%,#06152d 100%);bo
 
 
 <style id="savi-admin-ledger-dark-curved-columns">
-/* Admin accounting pages: dark readable columns with SAVI navy-and-gold curved motif. */
+/* Admin accounting: varied saturated dark palettes with a consistent gold curved motif. */
 #page .savi-admin-ledger .stat,#page .savi-admin-ledger .panel,
 #page .savi-admin-ledger .item,#page .savi-admin-ledger .notice,
 #page .savi-admin-ledger .empty,#page .savi-admin-ledger .grid>div,
 #page .savi-admin-ledger .row>div{
- background-color:#09264f!important;
- background-image:radial-gradient(ellipse 88% 125% at 112% -28%,transparent 0 55%,rgba(245,205,105,.96) 55.5% 56.3%,transparent 57%),radial-gradient(ellipse 92% 125% at 108% -24%,transparent 0 66%,rgba(8,32,70,.52) 66.5% 78%,transparent 78.5%),linear-gradient(125deg,#174c87 0%,#0b2e5d 55%,#061a39 100%)!important;
+ --savi-tone-a:#174c87;--savi-tone-b:#0b2e5d;--savi-tone-c:#061a39;
+ background-color:var(--savi-tone-b)!important;
+ background-image:
+  radial-gradient(ellipse 88% 125% at 112% -28%,transparent 0 55%,rgba(245,205,105,.96) 55.5% 56.3%,transparent 57%),
+  radial-gradient(ellipse 92% 125% at 108% -24%,transparent 0 66%,rgba(8,32,70,.42) 66.5% 78%,transparent 78.5%),
+  linear-gradient(125deg,var(--savi-tone-a) 0%,var(--savi-tone-b) 55%,var(--savi-tone-c) 100%)!important;
  background-repeat:no-repeat!important;background-size:100% 100%!important;
  color:#fff2cf!important;border:1px solid #d6ad55!important;
  box-shadow:0 5px 16px rgba(2,14,34,.42),inset 0 1px 0 rgba(255,255,255,.12)!important;
 }
+/* Six distinct dark colour combinations, repeated in order. */
+#page .savi-admin-ledger .stat:nth-child(6n+1),#page .savi-admin-ledger .item:nth-child(6n+1),#page .savi-admin-ledger .panel:nth-child(6n+1){--savi-tone-a:#2456a6;--savi-tone-b:#12366f;--savi-tone-c:#081d43}
+#page .savi-admin-ledger .stat:nth-child(6n+2),#page .savi-admin-ledger .item:nth-child(6n+2),#page .savi-admin-ledger .panel:nth-child(6n+2){--savi-tone-a:#176c50;--savi-tone-b:#104b3b;--savi-tone-c:#082c27}
+#page .savi-admin-ledger .stat:nth-child(6n+3),#page .savi-admin-ledger .item:nth-child(6n+3),#page .savi-admin-ledger .panel:nth-child(6n+3){--savi-tone-a:#633b9b;--savi-tone-b:#40266d;--savi-tone-c:#24163f}
+#page .savi-admin-ledger .stat:nth-child(6n+4),#page .savi-admin-ledger .item:nth-child(6n+4),#page .savi-admin-ledger .panel:nth-child(6n+4){--savi-tone-a:#9b3547;--savi-tone-b:#6d2035;--savi-tone-c:#3b1426}
+#page .savi-admin-ledger .stat:nth-child(6n+5),#page .savi-admin-ledger .item:nth-child(6n+5),#page .savi-admin-ledger .panel:nth-child(6n+5){--savi-tone-a:#a45a20;--savi-tone-b:#713b18;--savi-tone-c:#3b2112}
+#page .savi-admin-ledger .stat:nth-child(6n),#page .savi-admin-ledger .item:nth-child(6n),#page .savi-admin-ledger .panel:nth-child(6n){--savi-tone-a:#087e8b;--savi-tone-b:#07505b;--savi-tone-c:#06313e}
 #page .savi-admin-ledger .stat *,#page .savi-admin-ledger .panel *,
 #page .savi-admin-ledger .item *,#page .savi-admin-ledger .notice *,
 #page .savi-admin-ledger .empty *{color:#fff2cf!important;opacity:1!important;text-shadow:none!important}

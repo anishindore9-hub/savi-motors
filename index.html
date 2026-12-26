@@ -855,6 +855,42 @@ header{background:linear-gradient(112deg,#061633 0%,#0b3470 58%,#06152d 100%);bo
 #page .savi-admin-ledger table td{background:#0d315d!important;color:#fff2cf!important;border-color:#806a40!important}
 #page .savi-admin-ledger .section{color:#ffe6a6!important;text-shadow:0 1px 5px #061a39;font-weight:900!important}
 </style>
+<style id="savi-all-admin-pages-gold-contrast">
+/* Shared premium colour system across the Admin dashboard, vehicle forms and every Admin page. */
+#page .stat,#page .panel,#page .item,#page .field,#page .notice,
+#page .empty,#page .grid>div,#page .row>div{
+ --savi-tone-a:#2456a6;--savi-tone-b:#12366f;--savi-tone-c:#081d43;
+ background-color:var(--savi-tone-b)!important;
+ background-image:
+  radial-gradient(ellipse 88% 125% at 112% -28%,transparent 0 55%,rgba(245,205,105,.96) 55.5% 56.3%,transparent 57%),
+  radial-gradient(ellipse 92% 125% at 108% -24%,transparent 0 66%,rgba(8,32,70,.42) 66.5% 78%,transparent 78.5%),
+  linear-gradient(125deg,var(--savi-tone-a) 0%,var(--savi-tone-b) 55%,var(--savi-tone-c) 100%)!important;
+ background-repeat:no-repeat!important;background-size:100% 100%!important;
+ color:#fff2cf!important;border:1px solid #d6ad55!important;
+ box-shadow:0 5px 16px rgba(2,14,34,.35),inset 0 1px 0 rgba(255,255,255,.12)!important;
+}
+/* Rotate through six rich dark shades for all cards, columns and form fields. */
+#page .stat:nth-child(6n+1),#page .item:nth-child(6n+1),#page .field:nth-child(6n+1),#page .panel:nth-child(6n+1),#page .row>div:nth-child(6n+1),#page .grid>div:nth-child(6n+1){--savi-tone-a:#2456a6;--savi-tone-b:#12366f;--savi-tone-c:#081d43}
+#page .stat:nth-child(6n+2),#page .item:nth-child(6n+2),#page .field:nth-child(6n+2),#page .panel:nth-child(6n+2),#page .row>div:nth-child(6n+2),#page .grid>div:nth-child(6n+2){--savi-tone-a:#176c50;--savi-tone-b:#104b3b;--savi-tone-c:#082c27}
+#page .stat:nth-child(6n+3),#page .item:nth-child(6n+3),#page .field:nth-child(6n+3),#page .panel:nth-child(6n+3),#page .row>div:nth-child(6n+3),#page .grid>div:nth-child(6n+3){--savi-tone-a:#633b9b;--savi-tone-b:#40266d;--savi-tone-c:#24163f}
+#page .stat:nth-child(6n+4),#page .item:nth-child(6n+4),#page .field:nth-child(6n+4),#page .panel:nth-child(6n+4),#page .row>div:nth-child(6n+4),#page .grid>div:nth-child(6n+4){--savi-tone-a:#9b3547;--savi-tone-b:#6d2035;--savi-tone-c:#3b1426}
+#page .stat:nth-child(6n+5),#page .item:nth-child(6n+5),#page .field:nth-child(6n+5),#page .panel:nth-child(6n+5),#page .row>div:nth-child(6n+5),#page .grid>div:nth-child(6n+5){--savi-tone-a:#a45a20;--savi-tone-b:#713b18;--savi-tone-c:#3b2112}
+#page .stat:nth-child(6n),#page .item:nth-child(6n),#page .field:nth-child(6n),#page .panel:nth-child(6n),#page .row>div:nth-child(6n),#page .grid>div:nth-child(6n){--savi-tone-a:#087e8b;--savi-tone-b:#07505b;--savi-tone-c:#06313e}
+#page .stat small,#page .stat strong,#page .panel label,#page .panel h3,
+#page .item b,#page .field,#page .field .label,#page .section,
+#page .notice,#page .empty{color:#ffe6a6!important;font-weight:850!important}
+#page .stat strong,#page .item b{color:#ffdf91!important;font-weight:950!important}
+#page .muted{color:#f0e5cb!important;opacity:1!important}
+#page .positive{color:#75efad!important}
+#page .negative{color:#ff9b9b!important}
+#page .section{background:linear-gradient(115deg,#102f5b,#071a36)!important;border:1px solid #d6ad55!important;border-radius:12px;padding:10px 13px!important}
+#page input,#page select,#page textarea{background:linear-gradient(135deg,#102e55,#173d68)!important;color:#fff!important;border:1px solid #e0bd68!important;font-weight:750!important}
+#page input::placeholder,#page textarea::placeholder{color:#d2d9e5!important;opacity:1!important}
+#page input:focus,#page select:focus,#page textarea:focus{outline:2px solid #f2cc70!important;outline-offset:1px}
+#page table th{background:#061a39!important;color:#ffe6a6!important}
+#page table td{background:#0d315d!important;color:#fff2cf!important;border-color:#806a40!important}
+#page .savi-dashboard-welcome{border:1px solid #d6ad55!important;box-shadow:0 8px 24px rgba(2,14,34,.4)!important}
+</style>
 </head><body>
 <audio id="saviWelcomeAudio" src="welcome.mp3" preload="auto" autoplay playsinline></audio>
 <div id="saviWelcomeSplash" aria-label="सावी मोटर्समध्ये आपले स्वागत आहे"><div class="welcome-inner"><div class="welcome-mark"><img src="icon-512.png" alt="SAVI MOTORS Logo"></div><div class="welcome-title savi-wordmark"><span class="savi-word-gold">SAVI</span> <span class="savi-word-white">MOTORS</span></div><div class="welcome-line"></div><div class="welcome-sub">वाहन बाजार · मंचर</div><div class="welcome-tag">आपले मनःपूर्वक स्वागत आहे</div></div></div>

@@ -365,6 +365,76 @@ header{background:linear-gradient(112deg,#061633 0%,#0b3470 58%,#06152d 100%);bo
 #modal .grid > div:nth-child(4n) {background-color:#eadcff !important;}
 #page .muted,#modal .muted {color:#29466e !important;}
 </style>
+
+<style id="savi-option-bg-pattern">
+/* Per-option jewel colours with the SAVI MOTORS navy-and-gold curved header motif.
+   Visual-only overrides; preserve logo, wordmark, records, calculations and handlers. */
+#page .panel,#page .stat,#page .item,#page .public-card,
+#page .notice,#page .empty,#page fieldset,#page details,
+#modal .panel,#modal .item,#modal .stat,#modal .notice,#modal .empty{
+ color:#fff4d2!important;
+ border:1px solid rgba(230,190,91,.88)!important;
+ border-radius:16px!important;
+ background-image:
+  radial-gradient(ellipse 85% 95% at 112% -24%,transparent 0 54%,rgba(238,195,91,.72) 54.5% 55.2%,transparent 55.8%),
+  radial-gradient(ellipse 70% 100% at 108% -28%,transparent 0 62%,rgba(255,255,255,.24) 62.5% 63%,transparent 63.6%),
+  linear-gradient(135deg,var(--savi-option-a,#0a2b59),var(--savi-option-b,#174b83))!important;
+ box-shadow:0 5px 16px rgba(4,20,45,.22)!important;
+}
+#page .grid>.stat:nth-child(4n+1),#page .grid>.panel:nth-child(4n+1),#page .grid>.item:nth-child(4n+1){--savi-option-a:#082653;--savi-option-b:#15508a}
+#page .grid>.stat:nth-child(4n+2),#page .grid>.panel:nth-child(4n+2),#page .grid>.item:nth-child(4n+2){--savi-option-a:#56370b;--savi-option-b:#a87520}
+#page .grid>.stat:nth-child(4n+3),#page .grid>.panel:nth-child(4n+3),#page .grid>.item:nth-child(4n+3){--savi-option-a:#07513f;--savi-option-b:#16836a}
+#page .grid>.stat:nth-child(4n),#page .grid>.panel:nth-child(4n),#page .grid>.item:nth-child(4n){--savi-option-a:#39245f;--savi-option-b:#68449a}
+#page>.panel:nth-of-type(4n+1),#page>.item:nth-of-type(4n+1){--savi-option-a:#082653;--savi-option-b:#15508a}
+#page>.panel:nth-of-type(4n+2),#page>.item:nth-of-type(4n+2){--savi-option-a:#56370b;--savi-option-b:#a87520}
+#page>.panel:nth-of-type(4n+3),#page>.item:nth-of-type(4n+3){--savi-option-a:#07513f;--savi-option-b:#16836a}
+#page>.panel:nth-of-type(4n),#page>.item:nth-of-type(4n){--savi-option-a:#39245f;--savi-option-b:#68449a}
+#page .stat small,#page .muted,#page .item .muted,#page .notice,
+#modal .muted{color:#f1e5c6!important}
+#page .stat strong,#page .item b,#page .panel b,#page .public-card h3,
+#modal .panel b,#modal .item b{color:#ffe09a!important}
+#page .section,#modal .section{
+ color:#ffe6a6!important;border:1px solid #d6ad55!important;
+ background-image:
+  radial-gradient(ellipse 90% 120% at 112% -45%,transparent 0 56%,rgba(238,195,91,.9) 56.5% 57.2%,transparent 57.8%),
+  linear-gradient(110deg,#061a39 0%,#0b3974 72%,#10264a 100%)!important;
+ border-radius:12px;padding:11px 14px;box-shadow:0 4px 12px #06163335!important;
+}
+#page button,#modal button{
+ color:#fff0c4!important;border:1px solid #d6ad55!important;
+ background-image:
+  radial-gradient(ellipse 90% 120% at 112% -50%,transparent 0 56%,rgba(238,195,91,.8) 56.5% 57.2%,transparent 57.8%),
+  linear-gradient(110deg,#061a39,#0d3972 72%,#10264a)!important;
+ box-shadow:0 4px 11px rgba(4,20,45,.25)!important;
+}
+#page button.gold,#modal button.gold{
+ color:#142747!important;background-image:
+  radial-gradient(ellipse 90% 120% at 112% -50%,transparent 0 56%,rgba(255,255,255,.72) 56.5% 57.2%,transparent 57.8%),
+  linear-gradient(110deg,#f5d987,#c58e2e)!important;
+}
+#page button.light,#modal button.light{
+ color:#fff0c4!important;background-image:
+  radial-gradient(ellipse 90% 120% at 112% -50%,transparent 0 56%,rgba(238,195,91,.8) 56.5% 57.2%,transparent 57.8%),
+  linear-gradient(110deg,#07513f,#16836a)!important;
+}
+#page button.danger,#modal button.danger{
+ color:#fff!important;background-image:
+  radial-gradient(ellipse 90% 120% at 112% -50%,transparent 0 56%,rgba(255,220,170,.7) 56.5% 57.2%,transparent 57.8%),
+  linear-gradient(110deg,#8d1728,#c52d40)!important;
+}
+#page input,#page select,#page textarea,#modal input,#modal select,#modal textarea{
+ background:linear-gradient(180deg,#fff,#edf4ff)!important;color:#10213d!important;
+ border:1px solid #d6ad55!important;
+}
+#page table{border:1px solid #d6ad55!important;border-radius:12px;overflow:hidden}
+#page table th{background:linear-gradient(110deg,#061a39,#0d3972)!important;color:#ffe6a6!important}
+#page table td{background:#dcecff!important;color:#102b55!important}
+#page table tbody tr:nth-child(even) td{background:#ffedb0!important;color:#493500!important}
+#modal .sheet{background:linear-gradient(145deg,#071d3e,#123d70)!important;color:#fff0c4!important}
+#modal .sheet h2,#modal .sheet h3,#modal .sheet h4{color:#ffe09a!important}
+#modal .sheet label{color:#ffe6a6!important}
+</style>
+
 </head><body>
 <audio id="saviWelcomeAudio" src="welcome.mp3" preload="auto" autoplay playsinline></audio>
 <div id="saviWelcomeSplash" aria-label="सावी मोटर्समध्ये आपले स्वागत आहे"><div class="welcome-inner"><div class="welcome-mark"><img src="icon-512.png" alt="SAVI MOTORS Logo"></div><div class="welcome-title savi-wordmark"><span class="savi-word-gold">SAVI</span> <span class="savi-word-white">MOTORS</span></div><div class="welcome-line"></div><div class="welcome-sub">वाहन बाजार · मंचर</div><div class="welcome-tag">आपले मनःपूर्वक स्वागत आहे</div></div></div>

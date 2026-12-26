@@ -762,6 +762,59 @@ header{background:linear-gradient(112deg,#061633 0%,#0b3470 58%,#06152d 100%);bo
 #page label,#modal label {color:#ffe09a!important;font-weight:900!important}
 </style>
 
+
+<style id="savi-admin-customer-options-unified-design">
+/* Admin menu options: distinct saturated colours with the SAVI navy/gold curved motif. */
+#page .savi-quick-grid > button,
+#page .grid > button,
+#tabs > button {
+  color:#fff3cf!important;
+  border:2px solid #d6ad55!important;
+  border-radius:14px!important;
+  font-weight:900!important;
+  text-shadow:0 1px 2px rgba(0,0,0,.35)!important;
+  background-image:
+    radial-gradient(ellipse 88% 120% at 112% -35%,transparent 0 55%,rgba(246,211,126,.92) 55.5% 56.5%,transparent 57.2%),
+    linear-gradient(125deg,var(--savi-admin-option-a,#103b75),var(--savi-admin-option-b,#071f46))!important;
+  box-shadow:0 5px 14px rgba(3,17,39,.28)!important;
+}
+#page .savi-quick-grid > button:nth-child(6n+1),
+#page .grid > button:nth-child(6n+1) {--savi-admin-option-a:#174c91;--savi-admin-option-b:#082653}
+#page .savi-quick-grid > button:nth-child(6n+2),
+#page .grid > button:nth-child(6n+2) {--savi-admin-option-a:#087052;--savi-admin-option-b:#06432f}
+#page .savi-quick-grid > button:nth-child(6n+3),
+#page .grid > button:nth-child(6n+3) {--savi-admin-option-a:#663b9b;--savi-admin-option-b:#351b60}
+#page .savi-quick-grid > button:nth-child(6n+4),
+#page .grid > button:nth-child(6n+4) {--savi-admin-option-a:#a52d3e;--savi-admin-option-b:#641727}
+#page .savi-quick-grid > button:nth-child(6n+5),
+#page .grid > button:nth-child(6n+5) {--savi-admin-option-a:#a85b16;--savi-admin-option-b:#66320b}
+#page .savi-quick-grid > button:nth-child(6n),
+#page .grid > button:nth-child(6n) {--savi-admin-option-a:#087b83;--savi-admin-option-b:#06434d}
+#tabs > button {--savi-admin-option-a:#123d75;--savi-admin-option-b:#071f46}
+#tabs > button.active {border-color:#ffe09a!important;box-shadow:inset 0 0 0 2px #ffe09a,0 5px 14px rgba(3,17,39,.3)!important}
+
+/* Customer-facing choices all use one consistent dark navy and gold curved design. */
+#publicView button,
+#publicView .contact-link,
+#publicView .public-card button,
+#customerNoticeHistory button {
+  color:#fff1c8!important;
+  border:2px solid #d6ad55!important;
+  border-radius:14px!important;
+  font-weight:900!important;
+  text-shadow:0 1px 2px rgba(0,0,0,.3)!important;
+  background-color:#082653!important;
+  background-image:
+    radial-gradient(ellipse 88% 120% at 112% -35%,transparent 0 55%,rgba(246,211,126,.92) 55.5% 56.5%,transparent 57.2%),
+    linear-gradient(125deg,#174c87 0%,#0b2e5d 55%,#061a39 100%)!important;
+  box-shadow:0 5px 14px rgba(3,17,39,.24)!important;
+}
+#publicView .public-card,
+#customerNoticeHistory .item {
+  border:1px solid rgba(214,173,85,.9)!important;
+}
+</style>
+
 </head><body>
 <audio id="saviWelcomeAudio" src="welcome.mp3" preload="auto" autoplay playsinline></audio>
 <div id="saviWelcomeSplash" aria-label="सावी मोटर्समध्ये आपले स्वागत आहे"><div class="welcome-inner"><div class="welcome-mark"><img src="icon-512.png" alt="SAVI MOTORS Logo"></div><div class="welcome-title savi-wordmark"><span class="savi-word-gold">SAVI</span> <span class="savi-word-white">MOTORS</span></div><div class="welcome-line"></div><div class="welcome-sub">वाहन बाजार · मंचर</div><div class="welcome-tag">आपले मनःपूर्वक स्वागत आहे</div></div></div>

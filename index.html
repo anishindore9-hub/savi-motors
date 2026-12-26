@@ -472,6 +472,33 @@ header{background:linear-gradient(112deg,#061633 0%,#0b3470 58%,#06152d 100%);bo
 #page table th{color:#ffe6a6!important}
 </style>
 
+
+<style id="savi-vehicle-card-text-contrast">
+/* Improve readability inside yellow and green vehicle cards only */
+#page .item:nth-child(even),
+#page .item:nth-child(even) *,
+#modal .item:nth-child(even),
+#modal .item:nth-child(even) * {
+  color:#102b55 !important;
+  opacity:1 !important;
+  text-shadow:none !important;
+}
+#page .item:nth-child(3n),
+#page .item:nth-child(3n) *,
+#modal .item:nth-child(3n),
+#modal .item:nth-child(3n) * {
+  color:#104b35 !important;
+  opacity:1 !important;
+  text-shadow:none !important;
+}
+#page .item:nth-child(even) button,
+#page .item:nth-child(3n) button,
+#modal .item:nth-child(even) button,
+#modal .item:nth-child(3n) button {
+  color:#fff2bd !important;
+}
+</style>
+
 </head><body>
 <audio id="saviWelcomeAudio" src="welcome.mp3" preload="auto" autoplay playsinline></audio>
 <div id="saviWelcomeSplash" aria-label="सावी मोटर्समध्ये आपले स्वागत आहे"><div class="welcome-inner"><div class="welcome-mark"><img src="icon-512.png" alt="SAVI MOTORS Logo"></div><div class="welcome-title savi-wordmark"><span class="savi-word-gold">SAVI</span> <span class="savi-word-white">MOTORS</span></div><div class="welcome-line"></div><div class="welcome-sub">वाहन बाजार · मंचर</div><div class="welcome-tag">आपले मनःपूर्वक स्वागत आहे</div></div></div>

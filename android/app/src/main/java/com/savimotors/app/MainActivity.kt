@@ -22,6 +22,8 @@ import com.google.firebase.messaging.FirebaseMessaging
 import org.json.JSONObject
 import java.net.HttpURLConnection
 import java.net.URL
+import java.net.URLEncoder
+import java.security.MessageDigest
 import java.util.concurrent.Executors
 
 class MainActivity : Activity() {
@@ -32,7 +34,6 @@ class MainActivity : Activity() {
 
     companion object {
         private const val SITE_URL = "https://anishindore9-hub.github.io/savi-motors/"
-        private const val REGISTER_URL = "https://asia-south1-savi-motors.cloudfunctions.net/registerDeviceToken"
         private const val FILE_REQUEST = 4102
         private const val NOTIFICATION_PERMISSION_REQUEST = 4103
         const val CHANNEL_ID = "savi_updates"
@@ -126,8 +127,9 @@ class MainActivity : Activity() {
 
     private fun registerTokenIfReady() {
         val idToken = prefs.getString("id_token", null) ?: return
+        val uid = prefs.getString("uid", null) ?: return
         val fcmToken = prefs.getString("fcm_token", null) ?: return
-        if (prefs.getString("registered_uid", null) == prefs.getString("uid", null) &&
+        if (prefs.getString("registered_uid", null) == uid &&
             prefs.getString("registered_fcm_token", null) == fcmToken
         ) return
         val now = System.currentTimeMillis()
@@ -135,27 +137,42 @@ class MainActivity : Activity() {
         if (now - lastAttempt < 60_000L) return
         prefs.edit().putLong("last_registration_attempt", now).apply()
         io.execute {
+            var connection: HttpURLConnection? = null
             try {
-                val connection = (URL(REGISTER_URL).openConnection() as HttpURLConnection).apply {
-                    requestMethod = "POST"
+                val digest = MessageDigest.getInstance("SHA-256")
+                    .digest(fcmToken.toByteArray(Charsets.UTF_8))
+                val tokenKey = digest.joinToString("") { "%02x".format(it) }
+                val encodedAuth = URLEncoder.encode(idToken, "UTF-8")
+                val endpoint = "https://savi-motors-default-rtdb.asia-southeast1.firebasedatabase.app/" +
+                    "staffWorkspace/staffData/$uid/deviceTokens/$tokenKey.json?auth=$encodedAuth"
+                connection = (URL(endpoint).openConnection() as HttpURLConnection).apply {
+                    requestMethod = "PUT"
                     connectTimeout = 15000
                     readTimeout = 15000
                     doOutput = true
-                    setRequestProperty("Authorization", "Bearer $idToken")
                     setRequestProperty("Content-Type", "application/json")
                 }
+                val payload = JSONObject()
+                    .put("token", fcmToken)
+                    .put("platform", "android")
+                    .put("updatedAt", System.currentTimeMillis())
                 connection.outputStream.use {
-                    it.write(JSONObject().put("token", fcmToken).toString().toByteArray(Charsets.UTF_8))
+                    it.write(payload.toString().toByteArray(Charsets.UTF_8))
                 }
                 val code = connection.responseCode
-                connection.disconnect()
                 if (code in 200..299) {
                     prefs.edit()
-                        .putString("registered_uid", prefs.getString("uid", null))
+                        .putString("registered_uid", uid)
                         .putString("registered_fcm_token", fcmToken)
                         .apply()
+                } else {
+                    connection.errorStream?.close()
                 }
-            } catch (_: Exception) { }
+            } catch (_: Exception) {
+                // Registration is retried by the next signed-in session check.
+            } finally {
+                connection?.disconnect()
+            }
         }
     }
 

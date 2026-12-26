@@ -717,6 +717,51 @@ header{background:linear-gradient(112deg,#061633 0%,#0b3470 58%,#06152d 100%);bo
 }
 </style>
 
+
+<style id="savi-remove-all-pale-surfaces">
+/* Replace pale card/table surfaces with saturated dark jewel colours. Keep curved navy/gold motif. */
+#page .stat,#modal .stat,#page .panel,#modal .panel,
+#page .item,#modal .item,#page .public-card,#modal .public-card,
+#page .notice,#modal .notice,#page .empty,#modal .empty,
+#page fieldset,#page details {
+  background-color:#10366d !important;
+  color:#fff1c5 !important;
+  border-color:#d6ad55 !important;
+}
+#page .grid>.stat:nth-child(6n+1),#page .grid>.item:nth-child(6n+1),#page .grid>.panel:nth-child(6n+1) {background-color:#123f7d!important;color:#fff!important}
+#page .grid>.stat:nth-child(6n+2),#page .grid>.item:nth-child(6n+2),#page .grid>.panel:nth-child(6n+2) {background-color:#07513f!important;color:#fff!important}
+#page .grid>.stat:nth-child(6n+3),#page .grid>.item:nth-child(6n+3),#page .grid>.panel:nth-child(6n+3) {background-color:#56308a!important;color:#fff!important}
+#page .grid>.stat:nth-child(6n+4),#page .grid>.item:nth-child(6n+4),#page .grid>.panel:nth-child(6n+4) {background-color:#8d2636!important;color:#fff!important}
+#page .grid>.stat:nth-child(6n+5),#page .grid>.item:nth-child(6n+5),#page .grid>.panel:nth-child(6n+5) {background-color:#075b68!important;color:#fff!important}
+#page .grid>.stat:nth-child(6n),#page .grid>.item:nth-child(6n),#page .grid>.panel:nth-child(6n) {background-color:#783b16!important;color:#fff!important}
+/* Remove light table rows and pale empty states. */
+#page table td,#modal table td,#publicView table td {background:#12345f!important;color:#fff1c5!important}
+#page table tbody tr:nth-child(even) td,#modal table tbody tr:nth-child(even) td,#publicView table tbody tr:nth-child(even) td {background:#174b58!important;color:#fff1c5!important}
+#page .empty,#modal .empty {background-color:#18365b!important;color:#fff1c5!important}
+#page .stat *,#page .item *,#page .panel *,#page .public-card *,
+#page .notice *,#page .empty *,#modal .stat *,#modal .item *,
+#modal .panel *,#modal .public-card *,#modal .notice *,#modal .empty * {
+  opacity:1!important;text-shadow:none!important;
+}
+#page .stat small,#page .stat strong,#page .item *,#page .panel *,
+#page .public-card *,#page .notice *,#page .empty *,
+#modal .stat small,#modal .stat strong,#modal .item *,
+#modal .panel *,#modal .public-card *,#modal .notice *,#modal .empty * {
+  color:#fff1c5!important;
+}
+#page .stat strong,#page .item b,#page .panel b,#modal .stat strong,#modal .item b,#modal .panel b {
+  color:#ffe09a!important;font-weight:950!important;
+}
+/* Inputs stay readable without using pale coloured cards. */
+#page input,#page select,#page textarea,#modal input,#modal select,#modal textarea {
+  background:#102b55!important;color:#fff1c5!important;border:2px solid #d6ad55!important;
+}
+#page input::placeholder,#page textarea::placeholder,#modal input::placeholder,#modal textarea::placeholder {
+  color:#d8c99f!important;opacity:1!important;
+}
+#page label,#modal label {color:#ffe09a!important;font-weight:900!important}
+</style>
+
 </head><body>
 <audio id="saviWelcomeAudio" src="welcome.mp3" preload="auto" autoplay playsinline></audio>
 <div id="saviWelcomeSplash" aria-label="सावी मोटर्समध्ये आपले स्वागत आहे"><div class="welcome-inner"><div class="welcome-mark"><img src="icon-512.png" alt="SAVI MOTORS Logo"></div><div class="welcome-title savi-wordmark"><span class="savi-word-gold">SAVI</span> <span class="savi-word-white">MOTORS</span></div><div class="welcome-line"></div><div class="welcome-sub">वाहन बाजार · मंचर</div><div class="welcome-tag">आपले मनःपूर्वक स्वागत आहे</div></div></div>

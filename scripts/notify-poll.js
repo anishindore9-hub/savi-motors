@@ -75,6 +75,7 @@ async function sendToUsers(uids, payload, staffData) {
     const response = await admin.messaging().sendEachForMulticast({
       tokens: batch.map(x => x.token),
       notification: payload,
+      android: { priority: "high", notification: { channelId: "savi_updates", sound: "default" } },
       data: { title: payload.title, body: payload.body }
     });
     const removals = [];

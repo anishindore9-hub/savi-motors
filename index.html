@@ -182,6 +182,31 @@ header{background:linear-gradient(112deg,#061633 0%,#0b3470 58%,#06152d 100%);bo
 }
 </style>
 
+
+<style id="savi-all-options-color-fill">
+/* Fully filled option buttons throughout every page, matching SAVI navy/gold theme */
+#page button,#modal button,#loginView button,#publicView button{
+ background:linear-gradient(135deg,#0a2855 0%,#124783 58%,#0a2855 100%)!important;
+ color:#fff!important;border:1px solid #d6ad55!important;border-radius:13px!important;
+ box-shadow:0 4px 12px #071a3830,inset 0 1px 0 #ffffff24!important;
+ font-weight:850!important;min-height:42px
+}
+#page button.gold,#modal button.gold,#loginView button.gold,#publicView button.gold{
+ background:linear-gradient(135deg,#f8e5a9 0%,#e2bd62 55%,#bd8b35 100%)!important;
+ color:#17243b!important;border:1px solid #a87925!important
+}
+#page button.light,#modal button.light,#loginView button.light,#publicView button.light{
+ background:linear-gradient(135deg,#eaf3ff 0%,#c9def7 100%)!important;
+ color:#10345f!important;border:1px solid #8eafd8!important
+}
+#page button.danger,#modal button.danger,#loginView button.danger,#publicView button.danger{
+ background:linear-gradient(135deg,#c92f40 0%,#991f32 100%)!important;
+ color:#fff!important;border:1px solid #f09aa5!important
+}
+#page button:disabled,#modal button:disabled{opacity:.55;filter:saturate(.65)}
+#page button:focus-visible,#modal button:focus-visible,#loginView button:focus-visible,#publicView button:focus-visible{outline:3px solid #e8c66e;outline-offset:2px}
+</style>
+
 </head><body>
 <audio id="saviWelcomeAudio" src="welcome.mp3" preload="auto" autoplay playsinline></audio>
 <div id="saviWelcomeSplash" aria-label="सावी मोटर्समध्ये आपले स्वागत आहे"><div class="welcome-inner"><div class="welcome-mark"><img src="icon-512.png" alt="SAVI MOTORS Logo"></div><div class="welcome-title savi-wordmark"><span class="savi-word-gold">SAVI</span> <span class="savi-word-white">MOTORS</span></div><div class="welcome-line"></div><div class="welcome-sub">वाहन बाजार · मंचर</div><div class="welcome-tag">आपले मनःपूर्वक स्वागत आहे</div></div></div>

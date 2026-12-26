@@ -141,7 +141,7 @@ class MainActivity : Activity() {
             try {
                 val digest = MessageDigest.getInstance("SHA-256")
                     .digest(fcmToken.toByteArray(Charsets.UTF_8))
-                val tokenKey = digest.joinToString("") { "%02x".format(it) }
+                val tokenKey = digest.joinToString("") { "%02x".format(it.toInt() and 0xff) }
                 val encodedAuth = URLEncoder.encode(idToken, "UTF-8")
                 val endpoint = "https://savi-motors-default-rtdb.asia-southeast1.firebasedatabase.app/" +
                     "staffWorkspace/staffData/$uid/deviceTokens/$tokenKey.json?auth=$encodedAuth"

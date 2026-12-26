@@ -589,6 +589,47 @@ header{background:linear-gradient(112deg,#061633 0%,#0b3470 58%,#06152d 100%);bo
 }
 </style>
 
+
+<style id="savi-all-options-vehicle-bg-design">
+/* Navy-and-gold curved SAVI background motif on every option and vehicle information card.
+   Keeps the existing saturated card colours and all app/data behaviour unchanged. */
+#page .item,#modal .item,
+#page .panel,#modal .panel,
+#page .stat,#modal .stat,
+#page .public-card,#modal .public-card,
+#page .vehicle-admin-layout,#publicView .public-card,
+#customerNoticeHistory .item {
+  background-image:
+    radial-gradient(ellipse 88% 120% at 112% -28%, transparent 0 55%, rgba(245,205,105,.96) 55.5% 56.3%, transparent 57%),
+    radial-gradient(ellipse 92% 125% at 108% -24%, transparent 0 66%, rgba(8,32,70,.48) 66.5% 78%, transparent 78.5%),
+    linear-gradient(125deg, rgba(6,25,55,.13) 0%, transparent 48%, rgba(6,25,55,.12) 100%) !important;
+  background-repeat:no-repeat !important;
+  background-size:100% 100% !important;
+  border-style:solid !important;
+}
+#page .item,#modal .item,
+#page .panel,#modal .panel,
+#page .stat,#modal .stat,
+#page .public-card,#modal .public-card,
+#publicView .public-card,
+#customerNoticeHistory .item {
+  border-color:#d6ad55 !important;
+  box-shadow:0 5px 18px rgba(4,20,45,.24), inset 0 1px 0 rgba(255,255,255,.12) !important;
+}
+#page .item *,#modal .item *,
+#page .panel *,#modal .panel *,
+#page .stat *,#modal .stat *,
+#page .public-card *,#modal .public-card *,
+#publicView .public-card *,
+#customerNoticeHistory .item * {
+  opacity:1 !important;
+}
+#page .vehicle-admin-photo,#page .vehicle-photo,#page .vehicle-photo-missing {
+  border:2px solid #d6ad55 !important;
+  box-shadow:0 3px 12px rgba(4,20,45,.25) !important;
+}
+</style>
+
 </head><body>
 <audio id="saviWelcomeAudio" src="welcome.mp3" preload="auto" autoplay playsinline></audio>
 <div id="saviWelcomeSplash" aria-label="सावी मोटर्समध्ये आपले स्वागत आहे"><div class="welcome-inner"><div class="welcome-mark"><img src="icon-512.png" alt="SAVI MOTORS Logo"></div><div class="welcome-title savi-wordmark"><span class="savi-word-gold">SAVI</span> <span class="savi-word-white">MOTORS</span></div><div class="welcome-line"></div><div class="welcome-sub">वाहन बाजार · मंचर</div><div class="welcome-tag">आपले मनःपूर्वक स्वागत आहे</div></div></div>

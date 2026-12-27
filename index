@@ -152,16 +152,17 @@ function makePoster(){
  if(!photo){alert('या गाडीचा फोटो अपलोड केलेला नाही. आधी गाडीच्या नोंदीत फोटो अपलोड करा.');return;}
  const w=window.open('','_blank');
  if(!w){alert('पोस्टर PDF साठी नवीन विंडो उघडली नाही. Browser मध्ये Pop-ups परवानगी द्या.');return;}
- const details=[
-  ['मॉडेल',v.year||'-'],
-  ['इंधन',v.fuel||'-'],
-  ['मालक',v.owner||'1st Owner']
- ];
+ const details=[['मॉडेल',v.year||'-'],['इंधन',v.fuel||'-'],['मालक',v.owner||'1st Owner']];
  w.document.open();
- w.document.write(`<!doctype html><html lang="mr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SAVI MOTORS Poster</title><style>
+ w.document.write(\`<!doctype html><html lang="mr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SAVI MOTORS Poster</title><style>
  @page{size:A4 portrait;margin:0}*{box-sizing:border-box}body{margin:0;background:#111827;color:#fff;font-family:Arial,'Noto Sans Devanagari',sans-serif}.poster{width:210mm;min-height:297mm;padding:14mm 13mm;background:linear-gradient(145deg,#111827,#263449);position:relative;overflow:hidden}.top{height:4mm;background:#d6a84f;margin:-14mm -13mm 12mm}.brand{font-size:34pt;font-weight:900;letter-spacing:1px}.sub{color:#e8c778;font-size:13pt;margin:2mm 0 9mm}.photo{width:100%;height:116mm;object-fit:contain;background:#0b1220;border:2mm solid #d6a84f;border-radius:4mm;display:block}.name{font-size:27pt;font-weight:800;margin:10mm 0 4mm;overflow-wrap:anywhere}.details{font-size:16pt;line-height:1.9}.price{font-size:27pt;color:#e8c778;font-weight:900;margin:7mm 0}.contact{font-size:13pt;border-top:1px solid #d6a84f;padding-top:5mm}@media screen{body{padding:12px}.poster{margin:auto;box-shadow:0 4px 24px #0008}}@media print{body{print-color-adjust:exact;-webkit-print-color-adjust:exact}.poster{width:210mm;height:297mm;min-height:297mm}}
- </style></head><body><main class="poster"><div class="top"></div><div class="brand">SAVI MOTORS</div><div class="sub">वाहन बाजार · मंचर</div><img class="photo" id="vehiclePhoto" src="${esc(photo.url)}" alt="गाडीचा फोटो"><div class="name">${esc(v.name||'')}</div><div class="details">${details.map(d=>'<div>'+esc(d[0])+': '+esc(d[1])+'</div>').join('')}</div><div class="price">किंमत ${money(v.ask)}</div><div class="contact">Call / WhatsApp: 9021189015 | 7757892538</div></main><script>const p=document.getElementById('vehiclePhoto');p.onload=()=>setTimeout(()=>window.print(),300);p.onerror=()=>{document.body.insertAdjacentHTML('afterbegin','<p style="color:white;text-align:center">गाडीचा फोटो लोड झाला नाही. ही विंडो बंद करून पुन्हा प्रयत्न करा.</p>')};if(p.complete&&p.naturalWidth>0)setTimeout(()=>window.print(),300);<\/script></body></html>`);
+ </style></head><body><main class="poster"><div class="top"></div><div class="brand">SAVI MOTORS</div><div class="sub">वाहन बाजार · मंचर</div><img class="photo" id="vehiclePhoto" src="\${esc(photo.url)}" alt="गाडीचा फोटो"><div class="name">\${esc(v.name||'')}</div><div class="details">\${details.map(d=>'<div>'+esc(d[0])+': '+esc(d[1])+'</div>').join('')}</div><div class="price">किंमत \${money(v.ask)}</div><div class="contact">Call / WhatsApp: 9021189015 | 7757892538</div></main></body></html>\`);
  w.document.close();
+ const p=w.document.getElementById('vehiclePhoto');
+ const printWhenReady=()=>w.setTimeout(()=>{w.focus();w.print();},500);
+ p.onload=printWhenReady;
+ p.onerror=()=>{const msg=w.document.createElement('p');msg.textContent='गाडीचा फोटो लोड झाला नाही. कृपया पुन्हा प्रयत्न करा.';msg.style.cssText='color:white;text-align:center;padding:12px';w.document.body.prepend(msg);};
+ if(p.complete&&p.naturalWidth>0) printWhenReady();
 }
 function printReceipt(id){let s=db.sales.find(x=>x.id===id);if(!s)return;let w=window.open('','_blank');w.document.write(`<html><meta charset="utf-8"><title>SAVI MOTORS Receipt</title><body style="font-family:Arial;padding:30px"><h1>SAVI MOTORS</h1><h3>वाहन विक्री पावती</h3><hr><p>पावती तारीख: ${esc(s.date)}</p><p>ग्राहक: ${esc(s.customer)}</p><p>गाडी: ${esc(s.name)}</p><p>एकूण किंमत: ${money(s.price)}</p><p>मिळाले: ${money(s.paid)}</p><p>बाकी: ${money(s.due)}</p><hr><p>धन्यवाद! · मंचर</p><script>window.print()<\/script></body></html>`);w.document.close();}
 function remindersPage(){let list=[...db.vehicles,...db.customerVehicles].flatMap(v=>[{v,type:'Insurance',date:v.insuranceDate},{v,type:'Passing / Fitness',date:v.passingDate}]).filter(x=>x.date).sort((a,b)=>a.date.localeCompare(b.date));return `<div class="section">डॉक्युमेंट रिमाइंडर</div><p class="muted">तारीख add करण्यासाठी गाडी Edit / Add मधील Insurance आणि Passing date भरा.</p>${list.map(x=>`<div class="item"><b>${esc(x.v.name)}</b><div>${x.type}: ${esc(x.date)}</div><span class="tag">${Math.ceil((new Date(x.date)-new Date())/86400000)} दिवस</span></div>`).join('')||'<div class="empty">रिमाइंडरसाठी तारीख नोंदवलेली नाही.</div>'}`}

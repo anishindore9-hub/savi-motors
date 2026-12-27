@@ -150,8 +150,8 @@ async function makePoster(){
  if(!v){alert('आधी गाडी नोंदवा.');return;}
  const photo=(v.media||[]).find(m=>m&&m.url&&(!m.type||m.type.startsWith('image/')));
  if(!photo){alert('या गाडीचा फोटो अपलोड केलेला नाही. आधी गाडीच्या नोंदीत फोटो अपलोड करा.');return;}
- const img=new Image();img.crossOrigin='anonymous';img.src=photo.url;
- try{await new Promise((resolve,reject)=>{img.onload=resolve;img.onerror=()=>reject(new Error('गाडीचा फोटो लोड झाला नाही.'));});}
+ const img=new Image();img.crossOrigin='anonymous';
+ try{await new Promise((resolve,reject)=>{img.onload=resolve;img.onerror=()=>reject(new Error('गाडीचा फोटो लोड झाला नाही.'));img.src=photo.url;if(img.complete){if(img.naturalWidth>0)resolve();else reject(new Error('गाडीचा फोटो लोड झाला नाही.'));}});}
  catch(err){alert(err.message||'गाडीचा फोटो लोड झाला नाही.');return;}
  let c=document.getElementById('posterCanvas'),x=c.getContext('2d');
  x.fillStyle='#111827';x.fillRect(0,0,1080,1350);
